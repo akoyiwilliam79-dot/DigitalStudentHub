@@ -1,0 +1,860 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        ACS Hub | Post Assignment
+    </title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= MOBILE OVERLAY ================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+></div>
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+        </div>
+
+
+        <div class="logo-text">
+
+            <h2>
+                ACS Hub
+            </h2>
+
+            <span>
+                Applied Computer Science
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+
+        <p class="nav-title">
+            MAIN
+        </p>
+
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{% url 'home' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+
+        <!-- CLASS REP DASHBOARD -->
+
+        {% if request.user.student_profile.role == "class_rep" %}
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="nav-link active"
+        >
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <span>
+                Class Rep Dashboard
+            </span>
+
+        </a>
+
+        {% endif %}
+
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <a
+            href="{% url 'announcements' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Announcements
+            </span>
+
+            {% if total_announcements > 0 %}
+
+                <span class="nav-badge">
+                    {{ total_announcements }}
+                </span>
+
+            {% endif %}
+
+        </a>
+
+
+
+        <!-- ASSIGNMENTS -->
+
+        <a
+            href="{% url 'assignments' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Assignments
+            </span>
+
+            {% if total_assignments > 0 %}
+
+                <span class="nav-badge warning">
+                    {{ total_assignments }}
+                </span>
+
+            {% endif %}
+
+        </a>
+
+
+
+        <!-- TIMETABLE -->
+
+        <a
+            href="{% url 'timetable' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <p class="nav-title">
+            ACCOUNT
+        </p>
+
+
+
+        <!-- PROFILE -->
+
+        <a
+            href="{% url 'profile' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                My Profile
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+
+            <div class="support-icon">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Need Help?
+                </strong>
+
+                <small>
+                    Contact your class admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+
+<!-- ================= TOPBAR ================= -->
+
+<header class="topbar">
+
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+    >
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-title">
+
+        <h1>
+            Post Assignment
+        </h1>
+
+        <p>
+
+            {% if profile %}
+
+                {{ profile.full_name }}
+
+            {% else %}
+
+                Student
+
+            {% endif %}
+
+            <span>
+                Create a new assignment for ACS students.
+            </span>
+
+        </p>
+
+    </div>
+
+
+
+    <!-- TOP ACTIONS -->
+
+    <div class="top-actions">
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search..."
+            >
+
+        </div>
+
+
+
+        <!-- NOTIFICATIONS -->
+
+        <button
+            class="icon-btn"
+            id="notificationBtn"
+            title="Notifications"
+        >
+
+            <i class="fa-regular fa-bell"></i>
+
+            {% if notifications %}
+
+                <span class="notification-dot"></span>
+
+            {% endif %}
+
+        </button>
+
+
+
+        <!-- PROFILE -->
+
+        <button
+            class="profile-btn"
+            id="profileBtn"
+        >
+
+            <div class="avatar">
+
+                {% if profile %}
+
+                    {{ profile.full_name|first|upper }}
+
+                {% else %}
+
+                    S
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="profile-info">
+
+                <strong>
+
+                    {% if profile %}
+
+                        {{ profile.full_name }}
+
+                    {% else %}
+
+                        Student
+
+                    {% endif %}
+
+                </strong>
+
+
+                <small>
+
+                    {% if request.user.student_profile.role == "class_rep" %}
+
+                        Class Representative
+
+                    {% else %}
+
+                        ACS Student
+
+                    {% endif %}
+
+                </small>
+
+            </div>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= NOTIFICATION PANEL ================= -->
+
+<div
+    class="notification-panel"
+    id="notificationPanel"
+>
+
+
+    <div class="panel-header">
+
+        <strong>
+            Notifications
+        </strong>
+
+        <span>
+            {{ notifications|length }} new
+        </span>
+
+    </div>
+
+
+
+    {% for notification in notifications %}
+
+        <div class="notification-item">
+
+
+            <div class="notification-icon">
+
+                {% if notification.notification_type == "Assignment" %}
+
+                    <i class="fa-solid fa-clipboard-check"></i>
+
+                {% elif notification.notification_type == "Announcement" %}
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                {% else %}
+
+                    <i class="fa-solid fa-bell"></i>
+
+                {% endif %}
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    {{ notification.title }}
+                </strong>
+
+                <p>
+                    {{ notification.message }}
+                </p>
+
+                <small>
+
+                    {{ notification.created_at|timesince }}
+                    ago
+
+                </small>
+
+            </div>
+
+        </div>
+
+
+    {% empty %}
+
+
+        <div class="notification-item">
+
+            <div class="notification-icon">
+
+                <i class="fa-regular fa-bell-slash"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    No new notifications
+                </strong>
+
+                <p>
+                    You're all caught up.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    {% endfor %}
+
+</div>
+
+
+
+<!-- ================= PROFILE MENU ================= -->
+
+<div
+    class="profile-menu"
+    id="profileMenu"
+>
+
+
+    <a href="{% url 'profile' %}">
+
+        <i class="fa-solid fa-user"></i>
+
+        My Profile
+
+    </a>
+
+
+    <hr>
+
+
+    <a
+        href="{% url 'logout' %}"
+        class="logout-link"
+    >
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </a>
+
+</div>
+
+
+
+<!-- ================= POST ASSIGNMENT ================= -->
+
+<section class="dashboard">
+
+
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <div class="content-card searchable">
+
+        <div class="card-header">
+
+            <div>
+
+                <h3>
+                    Post Assignment
+                </h3>
+
+                <p>
+                    Create and publish a new assignment for ACS students.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'admin_dashboard' %}"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= FORM CARD ================= -->
+
+    <div class="content-card post-form-card searchable">
+
+
+        <div class="card-header">
+
+            <div>
+
+                <h3>
+                    Assignment Details
+                </h3>
+
+                <p>
+                    Fill in the information below to create the assignment.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="post-form"
+        >
+
+            {% csrf_token %}
+
+
+
+            <!-- TITLE -->
+
+            <div class="form-group">
+
+                <label for="title">
+
+                    Assignment Title
+
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="e.g. Database Systems Assignment 1"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- UNIT -->
+
+            <div class="form-group">
+
+                <label for="unit">
+
+                    Unit
+
+                </label>
+
+                <input
+                    type="text"
+                    id="unit"
+                    name="unit"
+                    placeholder="e.g. Database Systems"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- LECTURER -->
+
+            <div class="form-group">
+
+                <label for="lecturer">
+
+                    Lecturer
+
+                </label>
+
+                <input
+                    type="text"
+                    id="lecturer"
+                    name="lecturer"
+                    placeholder="Lecturer name"
+                >
+
+            </div>
+
+
+
+            <!-- DEADLINE -->
+
+            <div class="form-group">
+
+                <label for="due_date">
+
+                    Submission Deadline
+
+                </label>
+
+                <input
+                    type="datetime-local"
+                    id="due_date"
+                    name="due_date"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="description">
+
+                    Assignment Description
+
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="6"
+                    placeholder="Describe what students are required to do..."
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- ATTACHMENT -->
+
+            <div class="form-group">
+
+                <label for="attachment">
+
+                    Assignment Attachment
+
+                </label>
+
+                <input
+                    type="file"
+                    id="attachment"
+                    name="attachment"
+                >
+
+                <small>
+                    Upload the assignment document if available.
+                </small>
+
+            </div>
+
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+
+                <!-- CANCEL -->
+
+                <a
+                    href="{% url 'admin_dashboard' %}"
+                    class="secondary-btn"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Cancel
+
+                </a>
+
+
+
+                <!-- POST -->
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Post Assignment
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+
+    <p>
+
+        ©
+
+        <span class="current-year"></span>
+
+        ACS Hub · Applied Computer Science
+
+    </p>
+
+
+    <p>
+
+        Built for students 🚀
+
+    </p>
+
+</footer>
+
+
+
+</main>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'js/app.js' %}"></script>
+
+
+</body>
+
+</html>

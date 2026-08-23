@@ -1,0 +1,825 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Profile | ACS Hub</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= MOBILE OVERLAY ================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+></div>
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+        </div>
+
+
+        <div class="logo-text">
+
+            <h2>
+                ACS Hub
+            </h2>
+
+            <span>
+                Applied Computer Science
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+
+        <p class="nav-title">
+            MAIN
+        </p>
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="/"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <a
+            href="{% url 'announcements' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Announcements
+            </span>
+
+            <span class="nav-badge">
+                3
+            </span>
+
+        </a>
+
+
+        <!-- ASSIGNMENTS -->
+
+        <a
+            href="{% url 'assignments' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Assignments
+            </span>
+
+            <span class="nav-badge warning">
+                4
+            </span>
+
+        </a>
+
+
+        <!-- TIMETABLE -->
+
+        <a
+            href="{% url 'timetable' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <p class="nav-title">
+            ACCOUNT
+        </p>
+
+
+        <!-- PROFILE -->
+
+        <a
+            href="{% url 'profile' %}"
+            class="nav-link active"
+        >
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                My Profile
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+
+            <div class="support-icon">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Need Help?
+                </strong>
+
+                <small>
+                    Contact your class admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+
+    <!-- ================= TOPBAR ================= -->
+
+    <header class="topbar">
+
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+
+        <div class="page-title">
+
+            <h1>
+                Edit Profile
+            </h1>
+
+            <p>
+
+                Update your student information 👤
+
+                <span>
+                    Keep your profile up to date.
+                </span>
+
+            </p>
+
+        </div><br><br>
+
+
+
+        <!-- TOP ACTIONS -->
+
+        <div class="top-actions">
+
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search..."
+                >
+
+            </div>
+
+
+
+            <button
+                class="icon-btn"
+                id="notificationBtn"
+                title="Notifications"
+            >
+
+                <i class="fa-regular fa-bell"></i>
+
+                <span class="notification-dot"></span>
+
+            </button>
+
+
+
+            <button
+                class="profile-btn"
+                id="profileBtn"
+            >
+
+                <div class="avatar">
+
+                    {{ profile.full_name|first|upper }}
+
+                </div>
+
+
+                <div class="profile-info">
+
+                    <strong>
+                        {{ profile.full_name }}
+                    </strong>
+
+                    <small>
+                        ACS Student
+                    </small>
+
+                </div>
+
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </button>
+
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= PROFILE EDIT ================= -->
+
+    <section class="dashboard">
+
+
+        <div class="content-card profile-form-card">
+
+
+            <!-- CARD HEADER -->
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Edit Student Profile
+                    </h3>
+
+                    <p>
+                        Update your personal and academic information.
+                    </p>
+
+                </div>
+
+            </div><br><br>
+
+
+
+            <!-- FORM -->
+
+            <form
+                method="POST"
+                class="profile-form"
+            >
+
+                {% csrf_token %}
+
+
+
+                <!-- PERSONAL INFORMATION -->
+
+                <div class="form-section">
+
+                    <h4>
+                        <i class="fa-solid fa-user"></i>
+                        Personal Information
+                    </h4>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="form-group">
+
+                            <label for="full_name">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="full_name"
+                                name="full_name"
+                                value="{{ profile.full_name }}"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- EMAIL -->
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                value="{{ profile.email }}"
+                                placeholder="Enter your email"
+                            >
+
+                        </div>
+
+
+
+                        <!-- PHONE -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="text"
+                                id="phone"
+                                name="phone"
+                                value="{{ profile.phone }}"
+                                placeholder="07XXXXXXXX"
+                            >
+
+                        </div>
+
+
+
+                        <!-- LOCATION -->
+
+                        <div class="form-group">
+
+                            <label for="location">
+                                Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="location"
+                                name="location"
+                                value="{{ profile.location }}"
+                                placeholder="e.g. Siaya, Kenya"
+                            >
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACADEMIC INFORMATION -->
+
+                <div class="form-section">
+
+                    <h4>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        Academic Information
+                    </h4>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- UNIVERSITY -->
+
+                        <div class="form-group">
+
+                            <label for="university">
+                                University
+                            </label>
+
+                            <input
+                                type="text"
+                                id="university"
+                                name="university"
+                                value="{{ profile.university }}"
+                                placeholder="Enter your university"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- PROGRAMME -->
+
+                        <div class="form-group">
+
+                            <label for="programme">
+                                Programme
+                            </label>
+
+                            <input
+                                type="text"
+                                id="programme"
+                                name="programme"
+                                value="{{ profile.programme }}"
+                                placeholder="Enter your programme"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- REGISTRATION NUMBER -->
+
+                        <div class="form-group">
+
+                            <label for="registration_number">
+                                Registration Number
+                            </label>
+
+                            <input
+                                type="text"
+                                id="registration_number"
+                                name="registration_number"
+                                value="{{ profile.registration_number }}"
+                                placeholder="Enter registration number"
+                            >
+
+                        </div>
+
+
+
+                        <!-- YEAR -->
+
+                        <div class="form-group">
+
+                            <label for="year_of_study">
+                                Year of Study
+                            </label>
+
+                            <select
+                                id="year_of_study"
+                                name="year_of_study"
+                            >
+
+                                <option
+                                    value="First Year"
+                                    {% if profile.year_of_study == "First Year" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    First Year
+                                </option>
+
+
+                                <option
+                                    value="Second Year"
+                                    {% if profile.year_of_study == "Second Year" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Second Year
+                                </option>
+
+
+                                <option
+                                    value="Third Year"
+                                    {% if profile.year_of_study == "Third Year" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Third Year
+                                </option>
+
+
+                                <option
+                                    value="Fourth Year"
+                                    {% if profile.year_of_study == "Fourth Year" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Fourth Year
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- SEMESTER -->
+
+                        <div class="form-group">
+
+                            <label for="semester">
+                                Semester
+                            </label>
+
+                            <select
+                                id="semester"
+                                name="semester"
+                            >
+
+                                <option
+                                    value="Semester 1"
+                                    {% if profile.semester == "Semester 1" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Semester 1
+                                </option>
+
+
+                                <option
+                                    value="Semester 2"
+                                    {% if profile.semester == "Semester 2" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Semester 2
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACCOUNT INFORMATION -->
+
+                <div class="form-section">
+
+                    <h4>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Account Information
+                    </h4>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- ACCOUNT STATUS -->
+
+                        <div class="form-group">
+
+                            <label for="account_status">
+                                Account Status
+                            </label>
+
+                            <select
+                                id="account_status"
+                                name="account_status"
+                            >
+
+                                <option
+                                    value="Active"
+                                    {% if profile.account_status == "Active" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Active
+                                </option>
+
+
+                                <option
+                                    value="Inactive"
+                                    {% if profile.account_status == "Inactive" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Inactive
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- SECURITY -->
+
+                        <div class="form-group">
+
+                            <label for="security_status">
+                                Security Status
+                            </label>
+
+                            <select
+                                id="security_status"
+                                name="security_status"
+                            >
+
+                                <option
+                                    value="Protected"
+                                    {% if profile.security_status == "Protected" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Protected
+                                </option>
+
+
+                                <option
+                                    value="Review Required"
+                                    {% if profile.security_status == "Review Required" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    Review Required
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-actions">
+
+
+                    <a
+                        href="{% url 'profile' %}"
+                        class="secondary-btn"
+                    >
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                        Cancel
+
+                    </a>
+
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Save Changes
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+
+            ©
+
+            <span class="current-year"></span>
+
+            ACS Hub · Applied Computer Science
+
+        </p>
+
+
+        <p>
+            Built for students 🚀
+        </p>
+
+    </footer>
+
+
+</main>
+
+
+
+<script src="{% static 'js/app.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1215 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Announcements | ACS Hub</title>
+
+
+    <!-- ================= GOOGLE FONT ================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ================= FONT AWESOME ================= -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- ================= CSS ================= -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= MOBILE OVERLAY ================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+></div>
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+        </div>
+
+
+        <div class="logo-text">
+
+            <h2>
+                ACS Hub
+            </h2>
+
+            <span>
+                Applied Computer Science
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+
+        <p class="nav-title">
+            MAIN
+        </p>
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{% url 'home' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <a
+            href="{% url 'announcements' %}"
+            class="nav-link active"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Announcements
+            </span>
+
+            {% if announcements %}
+
+                <span class="nav-badge">
+                    {{ announcements|length }}
+                </span>
+
+            {% endif %}
+
+        </a>
+
+
+
+        <!-- ASSIGNMENTS -->
+
+        <a
+            href="{% url 'assignments' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Assignments
+            </span>
+
+            {% if total_assignments > 0 %}
+
+                <span class="nav-badge warning">
+                    {{ total_assignments }}
+                </span>
+
+            {% endif %}
+
+        </a>
+
+
+
+        <!-- TIMETABLE -->
+
+        <a
+            href="{% url 'timetable' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <!-- ACCOUNT -->
+
+        <p class="nav-title">
+            ACCOUNT
+        </p>
+
+
+
+        <!-- PROFILE -->
+
+        <a
+            href="{% url 'profile' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                My Profile
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+
+            <div class="support-icon">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Need Help?
+                </strong>
+
+                <small>
+                    Contact your class admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+
+<!-- ================= TOPBAR ================= -->
+
+<header class="topbar">
+
+
+    <!-- MOBILE MENU -->
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+    >
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-title">
+
+        <h1>
+            Announcements
+        </h1>
+
+        <p>
+
+            Stay informed 👋
+
+            <span>
+                Here's what's happening in your class.
+            </span>
+
+        </p>
+
+    </div>
+
+
+
+    <!-- TOP ACTIONS -->
+
+    <div class="top-actions">
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search announcements..."
+            >
+
+        </div>
+
+
+
+        <!-- NOTIFICATIONS -->
+
+        <button
+            class="icon-btn"
+            id="notificationBtn"
+            title="Notifications"
+        >
+
+            <i class="fa-regular fa-bell"></i>
+
+            {% if notifications %}
+
+                <span class="notification-dot"></span>
+
+            {% endif %}
+
+        </button>
+
+
+
+        <!-- PROFILE -->
+
+        <button
+            class="profile-btn"
+            id="profileBtn"
+        >
+
+            <div class="avatar">
+
+                {% if profile %}
+
+                    {{ profile.full_name|first|upper }}
+
+                {% else %}
+
+                    S
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="profile-info">
+
+                <strong>
+
+                    {% if profile %}
+                        {{ profile.full_name }}
+                    {% else %}
+                        Student
+                    {% endif %}
+
+                </strong>
+
+
+                <small>
+
+                    {% if request.user.student_profile.role == "class_rep" %}
+
+                        Class Representative
+
+                    {% else %}
+
+                        ACS Student
+
+                    {% endif %}
+
+                </small>
+
+            </div>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= NOTIFICATION PANEL ================= -->
+
+<div
+    class="notification-panel"
+    id="notificationPanel"
+>
+
+
+    <div class="panel-header">
+
+        <strong>
+            Notifications
+        </strong>
+
+        <span>
+            {{ notifications|length }} new
+        </span>
+
+    </div>
+
+
+    {% for notification in notifications %}
+
+        <div class="notification-item">
+
+            <div class="notification-icon">
+
+                {% if notification.notification_type == "Assignment" %}
+
+                    <i class="fa-solid fa-clipboard-check"></i>
+
+                {% elif notification.notification_type == "Announcement" %}
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                {% else %}
+
+                    <i class="fa-solid fa-bell"></i>
+
+                {% endif %}
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    {{ notification.title }}
+                </strong>
+
+                <p>
+                    {{ notification.message }}
+                </p>
+
+                <small>
+                    {{ notification.created_at|timesince }}
+                    ago
+                </small>
+
+            </div>
+
+        </div>
+
+
+    {% empty %}
+
+        <div class="notification-item">
+
+            <div class="notification-icon">
+
+                <i class="fa-regular fa-bell-slash"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    No new notifications
+                </strong>
+
+                <p>
+                    You're all caught up.
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+
+<!-- ================= PROFILE MENU ================= -->
+
+<div
+    class="profile-menu"
+    id="profileMenu"
+>
+
+
+    <a href="{% url 'profile' %}">
+
+        <i class="fa-solid fa-user"></i>
+
+        My Profile
+
+    </a>
+
+
+    <hr>
+
+
+    <a
+        href="{% url 'logout' %}"
+        class="logout-link"
+    >
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </a>
+
+</div>
+
+
+
+<!-- ================= ANNOUNCEMENTS ================= -->
+
+<section class="dashboard">
+
+
+
+    <!-- ================= INTRO ================= -->
+
+    <div class="welcome-card searchable">
+
+
+        <div class="welcome-text">
+
+            <span class="welcome-label">
+                ACS HUB
+            </span>
+
+
+            <h2>
+
+                Stay updated.
+
+                <br>
+
+                Never miss important information.
+
+            </h2>
+
+
+            <p>
+
+                Keep track of announcements, academic updates,
+                class meetings and other important information.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="welcome-illustration">
+
+
+            <div class="code-window">
+
+
+                <div class="window-top">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+
+
+                <div class="code-content">
+
+                    <p>
+
+                        <span>&lt;</span>
+
+                        <b>announcement</b>
+
+                        <span>&gt;</span>
+
+                    </p>
+
+
+                    <p class="indent">
+
+                        <span>stay</span>
+
+                        <span>=</span>
+
+                        <strong>updated</strong>
+
+                    </p>
+
+
+                    <p class="indent">
+
+                        <span>learn</span>
+
+                        <span>=</span>
+
+                        <strong>true</strong>
+
+                    </p>
+
+
+                    <p>
+
+                        <span>&lt;/</span>
+
+                        <b>announcement</b>
+
+                        <span>&gt;</span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= ANNOUNCEMENT LIST ================= -->
+
+    <div class="content-card searchable">
+
+
+        <div class="card-header">
+
+
+            <div>
+
+                <h3>
+                    All Announcements
+                </h3>
+
+                <p>
+                    Click an announcement to view the full details.
+                </p>
+
+            </div>
+
+
+            <span class="nav-badge">
+
+                {{ announcements|length }}
+
+            </span>
+
+        </div>
+
+
+
+        <div class="announcement-list">
+
+
+            {% if announcements %}
+
+
+                {% for announcement in announcements %}
+
+
+                    <!-- ================= CLICKABLE ANNOUNCEMENT ================= -->
+
+                    <div
+                        class="announcement searchable announcement-clickable
+                        {% if announcement.is_important %}
+                            important-announcement
+                        {% endif %}"
+                        onclick="openAnnouncement(
+                            '{{ announcement.title|escapejs }}',
+                            '{{ announcement.message|escapejs }}',
+                            '{{ announcement.author|escapejs }}',
+                            '{{ announcement.created_at|date:"d M Y, H:i" }}',
+                            {% if announcement.is_important %}true{% else %}false{% endif %}
+                        )"
+                    >
+
+
+                        <!-- ICON -->
+
+                        <div
+                            class="announcement-icon
+                            {% if announcement.is_important %}
+                                red
+                            {% else %}
+                                blue
+                            {% endif %}"
+                        >
+
+                            {% if announcement.is_important %}
+
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            {% else %}
+
+                                <i class="fa-solid fa-bullhorn"></i>
+
+                            {% endif %}
+
+                        </div>
+
+
+
+                        <!-- CONTENT -->
+
+                        <div class="announcement-content">
+
+
+                            <div class="announcement-title-row">
+
+
+                                <h4>
+                                    {{ announcement.title }}
+                                </h4>
+
+
+                                {% if announcement.is_important %}
+
+                                    <span class="status pending">
+                                        Important
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+
+                            <p>
+                                {{ announcement.message|truncatechars:140 }}
+                            </p>
+
+
+
+                            <div class="announcement-meta">
+
+
+                                <span>
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                    {{ announcement.author }}
+
+                                </span>
+
+
+                                <span>
+
+                                    <i class="fa-regular fa-clock"></i>
+
+                                    {{ announcement.created_at|date:"d M Y, H:i" }}
+
+                                </span>
+
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- OPEN ICON -->
+
+                        <div class="announcement-open-icon">
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </div>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+
+            {% else %}
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-announcements">
+
+
+                    <div class="empty-announcement-icon">
+
+                        <i class="fa-solid fa-bullhorn"></i>
+
+                    </div>
+
+
+                    <h3>
+                        No announcements yet
+                    </h3>
+
+
+                    <p>
+
+                        There are currently no announcements.
+                        Check back later for updates.
+
+                    </p>
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= INFORMATION CARD ================= -->
+
+    <div class="content-card quick-actions-card">
+
+
+        <div class="card-header">
+
+
+            <div>
+
+                <h3>
+                    Announcement Tips
+                </h3>
+
+                <p>
+                    Stay informed throughout the semester.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="quick-actions">
+
+
+            <div class="quick-action">
+
+                <div class="quick-icon blue">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                </div>
+
+                <span>
+                    Check regularly
+                </span>
+
+            </div>
+
+
+
+            <div class="quick-action">
+
+                <div class="quick-icon purple">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                </div>
+
+                <span>
+                    Note important dates
+                </span>
+
+            </div>
+
+
+
+            <div class="quick-action">
+
+                <div class="quick-icon orange">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <span>
+                    Follow academic updates
+                </span>
+
+            </div>
+
+
+
+            <div class="quick-action">
+
+                <div class="quick-icon green">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+                <span>
+                    Stay connected
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ===================================================== -->
+<!-- ANNOUNCEMENT POPUP -->
+<!-- ===================================================== -->
+
+<div
+    class="announcement-modal"
+    id="announcementModal"
+>
+
+
+    <!-- BACKDROP -->
+
+    <div
+        class="announcement-modal-backdrop"
+        onclick="closeAnnouncement()"
+    ></div>
+
+
+
+    <!-- MODAL -->
+
+    <div
+        class="announcement-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalAnnouncementTitle"
+    >
+
+
+        <!-- HEADER -->
+
+        <div class="announcement-modal-header">
+
+
+            <div
+                class="announcement-modal-icon"
+                id="modalAnnouncementIcon"
+            >
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="announcement-modal-close"
+                onclick="closeAnnouncement()"
+                aria-label="Close announcement"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- BODY -->
+
+        <div class="announcement-modal-body">
+
+
+            <span
+                class="announcement-modal-badge"
+                id="modalAnnouncementBadge"
+            >
+                Announcement
+            </span>
+
+
+            <h2 id="modalAnnouncementTitle">
+                Announcement Title
+            </h2>
+
+
+            <div class="announcement-modal-meta">
+
+
+                <span>
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span id="modalAnnouncementAuthor">
+                        Author
+                    </span>
+
+                </span>
+
+
+                <span>
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <span id="modalAnnouncementDate">
+                        Date
+                    </span>
+
+                </span>
+
+            </div>
+
+
+
+            <div class="announcement-modal-divider"></div>
+
+
+
+            <div
+                class="announcement-modal-message"
+                id="modalAnnouncementMessage"
+            >
+                Announcement message.
+            </div>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <div class="announcement-modal-footer">
+
+
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="closeAnnouncement()"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+                Close
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+
+    <p>
+
+        ©
+
+        <span class="current-year"></span>
+
+        ACS Hub · Applied Computer Science
+
+    </p>
+
+
+    <p>
+        Built for students 🚀
+    </p>
+
+</footer>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'js/app.js' %}"></script>
+
+
+<!-- Announcement popup functions -->
+
+<script>
+
+function openAnnouncement(
+    title,
+    message,
+    author,
+    date,
+    important
+) {
+
+    const modal =
+        document.getElementById("announcementModal");
+
+    const titleElement =
+        document.getElementById("modalAnnouncementTitle");
+
+    const messageElement =
+        document.getElementById("modalAnnouncementMessage");
+
+    const authorElement =
+        document.getElementById("modalAnnouncementAuthor");
+
+    const dateElement =
+        document.getElementById("modalAnnouncementDate");
+
+    const badge =
+        document.getElementById("modalAnnouncementBadge");
+
+    const icon =
+        document.getElementById("modalAnnouncementIcon");
+
+
+    titleElement.textContent = title;
+
+    messageElement.textContent = message;
+
+    authorElement.textContent = author;
+
+    dateElement.textContent = date;
+
+
+    if (important) {
+
+        badge.textContent = "Important";
+
+        badge.classList.add("important");
+
+        icon.innerHTML =
+            '<i class="fa-solid fa-triangle-exclamation"></i>';
+
+    } else {
+
+        badge.textContent = "Announcement";
+
+        badge.classList.remove("important");
+
+        icon.innerHTML =
+            '<i class="fa-solid fa-bullhorn"></i>';
+
+    }
+
+
+    modal.classList.add("show");
+
+    document.body.classList.add("modal-open");
+
+}
+
+
+
+function closeAnnouncement() {
+
+    const modal =
+        document.getElementById("announcementModal");
+
+    modal.classList.remove("show");
+
+    document.body.classList.remove("modal-open");
+
+}
+
+
+
+// Close with ESC key
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            closeAnnouncement();
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

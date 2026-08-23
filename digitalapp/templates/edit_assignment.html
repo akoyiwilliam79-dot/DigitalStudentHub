@@ -1,0 +1,211 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Assignment | ACS Hub</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<main class="main-content">
+
+
+<section class="dashboard">
+
+
+<div class="content-card">
+
+    <div class="card-header">
+
+        <div>
+
+            <h3>
+                Edit Assignment
+            </h3>
+
+            <p>
+                Update assignment details.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'manage_assignments' %}"
+            class="secondary-btn"
+        >
+            Back
+        </a>
+
+    </div>
+
+
+    <form
+        method="POST"
+        class="assignment-form"
+    >
+
+        {% csrf_token %}
+
+
+        <div class="form-group">
+
+            <label>
+                Assignment Title
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                value="{{ assignment.title }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Unit
+            </label>
+
+            <input
+                type="text"
+                name="unit"
+                value="{{ assignment.unit }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                name="description"
+                rows="5"
+            >{{ assignment.description }}</textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Due Date
+            </label>
+
+            <input
+                type="datetime-local"
+                name="due_date"
+                value="{{ assignment.due_date|date:'Y-m-d\\TH:i' }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Status
+            </label>
+
+            <select
+                name="status"
+            >
+
+                <option
+                    value="Pending"
+                    {% if assignment.status == "Pending" %}
+                        selected
+                    {% endif %}
+                >
+                    Pending
+                </option>
+
+
+                <option
+                    value="Submitted"
+                    {% if assignment.status == "Submitted" %}
+                        selected
+                    {% endif %}
+                >
+                    Submitted
+                </option>
+
+
+                <option
+                    value="Completed"
+                    {% if assignment.status == "Completed" %}
+                        selected
+                    {% endif %}
+                >
+                    Completed
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="primary-btn"
+        >
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Update Assignment
+
+        </button>
+
+
+    </form>
+
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+</body>
+
+</html>

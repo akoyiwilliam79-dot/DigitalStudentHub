@@ -1,0 +1,700 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Post Announcement | ACS Hub</title>
+
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- Main CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- Mobile Overlay -->
+
+<div
+    class="overlay"
+    id="overlay"
+></div>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+
+    <!-- Logo -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+        </div>
+
+
+        <div class="logo-text">
+
+            <h2>
+                ACS Hub
+            </h2>
+
+            <span>
+                Applied Computer Science
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Navigation -->
+
+    <nav class="navigation">
+
+
+        <p class="nav-title">
+            MAIN
+        </p>
+
+
+        <a
+            href="{% url 'home' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a
+            href="{% url 'announcements' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Announcements
+            </span>
+
+        </a>
+
+
+        <a
+            href="{% url 'assignments' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Assignments
+            </span>
+
+        </a>
+
+
+        <a
+            href="{% url 'timetable' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <!-- CLASS REP SECTION -->
+
+        <p class="nav-title">
+            CLASS ADMIN
+        </p>
+
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <span>
+                Admin Dashboard
+            </span>
+
+        </a>
+
+
+        <a
+            href="{% url 'post_announcement' %}"
+            class="nav-link active"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Post Announcement
+            </span>
+
+        </a>
+
+
+        <a
+            href="{% url 'post_assignment' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-file-circle-plus"></i>
+
+            <span>
+                Post Assignment
+            </span>
+
+        </a>
+
+
+
+        <p class="nav-title">
+            ACCOUNT
+        </p>
+
+
+        <a
+            href="{% url 'profile' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                My Profile
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+
+    <!-- Support -->
+
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+
+            <div class="support-icon">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Need Help?
+                </strong>
+
+                <small>
+                    Contact your class admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+
+        <div class="page-title">
+
+            <h1>
+                Post Announcement
+            </h1>
+
+            <p>
+
+                Keep your class informed 📢
+
+                <span>
+                    Share important updates with students.
+                </span>
+
+            </p>
+
+        </div>
+
+
+
+        <div class="top-actions">
+
+
+            <a
+                href="{% url 'admin_dashboard' %}"
+                class="icon-btn"
+                title="Admin Dashboard"
+            >
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </a>
+
+
+
+            <a
+                href="{% url 'profile' %}"
+                class="profile-btn"
+            >
+
+                <div class="avatar">
+
+                    {{ request.user.username|slice:":1"|upper }}
+
+                </div>
+
+
+                <div class="profile-info">
+
+                    <strong>
+
+                        {{ request.user.first_name|default:request.user.username }}
+
+                    </strong>
+
+                    <small>
+                        Class Representative
+                    </small>
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- ================= CONTENT ================= -->
+
+    <section class="dashboard">
+
+
+        <!-- INTRO CARD -->
+
+        <div class="welcome-card">
+
+            <div class="welcome-text">
+
+                <span class="welcome-label">
+                    CLASS ADMIN
+                </span>
+
+
+                <h2>
+
+                    Share updates.
+                    <br>
+
+                    Keep everyone informed.
+
+                </h2>
+
+
+                <p>
+
+                    Post announcements about class meetings,
+                    academic updates, events and important deadlines.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="welcome-illustration">
+
+                <div class="code-window">
+
+                    <div class="window-top">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+
+                    <div class="code-content">
+
+                        <p>
+
+                            <span>&lt;</span>
+
+                            <b>announcement</b>
+
+                            <span>&gt;</span>
+
+                        </p>
+
+
+                        <p class="indent">
+
+                            <span>inform</span>
+
+                            <span>=</span>
+
+                            <strong>students</strong>
+
+                        </p>
+
+
+                        <p class="indent">
+
+                            <span>status</span>
+
+                            <span>=</span>
+
+                            <strong>published</strong>
+
+                        </p>
+
+
+                        <p>
+
+                            <span>&lt;/</span>
+
+                            <b>announcement</b>
+
+                            <span>&gt;</span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= FORM ================= -->
+
+        <div class="content-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Create Announcement
+                    </h3>
+
+                    <p>
+                        Fill in the information below to publish an announcement.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Messages -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="form-message">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+
+            <form
+                method="POST"
+                class="admin-form"
+            >
+
+                {% csrf_token %}
+
+
+
+                <!-- Title -->
+
+                <div class="form-group">
+
+                    <label>
+                        Announcement Title
+                    </label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Example: Class Meeting This Friday"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- Category -->
+
+                <div class="form-group">
+
+                    <label>
+                        Category
+                    </label>
+
+                    <select
+                        name="category"
+                        required
+                    >
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                        <option value="General">
+                            General
+                        </option>
+
+                        <option value="Academic">
+                            Academic
+                        </option>
+
+                        <option value="Meeting">
+                            Class Meeting
+                        </option>
+
+                        <option value="Event">
+                            Event
+                        </option>
+
+                        <option value="Important">
+                            Important
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- Message -->
+
+                <div class="form-group">
+
+                    <label>
+                        Announcement Message
+                    </label>
+
+                    <textarea
+                        name="message"
+                        rows="7"
+                        placeholder="Write your announcement here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- Important -->
+
+                <div class="form-check">
+
+                    <input
+                        type="checkbox"
+                        name="is_important"
+                        id="isImportant"
+                    >
+
+                    <label for="isImportant">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        Mark this as an important announcement
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- Buttons -->
+
+                <div class="form-actions">
+
+                    <a
+                        href="{% url 'admin_dashboard' %}"
+                        class="secondary-btn"
+                    >
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Cancel
+
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Publish Announcement
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+
+            ©
+
+            <span class="current-year"></span>
+
+            ACS Hub · Applied Computer Science
+
+        </p>
+
+
+        <p>
+            Built for students 🚀
+        </p>
+
+    </footer>
+
+
+</main>
+
+
+
+<!-- JavaScript -->
+
+<script
+    src="{% static 'js/app.js' %}"
+></script>
+
+
+</body>
+
+</html>

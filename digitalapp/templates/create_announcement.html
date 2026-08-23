@@ -1,0 +1,542 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Post Announcement | ACS Hub</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div
+    class="overlay"
+    id="overlay"
+></div>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+        </div>
+
+
+        <div class="logo-text">
+
+            <h2>ACS Hub</h2>
+
+            <span>
+                Class Representative
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav class="navigation">
+
+
+        <p class="nav-title">
+            ADMIN
+        </p>
+
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-gauge-high"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a
+            href="{% url 'create_announcement' %}"
+            class="nav-link active"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Post Announcement
+            </span>
+
+        </a>
+
+
+        <a
+            href="{% url 'manage_assignments' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Post Assignment
+            </span>
+
+        </a>
+
+
+        <p class="nav-title">
+            STUDENT VIEW
+        </p>
+
+
+        <a
+            href="{% url 'home' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Student Dashboard
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main-content">
+
+
+    <header class="topbar">
+
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+        <div class="page-title">
+
+            <h1>
+                Post Announcement
+            </h1>
+
+            <p>
+
+                Keep your class informed 📢
+
+                <span>
+                    Share important updates with students.
+                </span>
+
+            </p>
+
+        </div>
+
+
+        <div class="top-actions">
+
+            <a
+                href="{% url 'admin_dashboard' %}"
+                class="profile-btn"
+            >
+
+                <div class="avatar">
+
+                    {{ request.user.username|first|upper }}
+
+                </div>
+
+
+                <div class="profile-info">
+
+                    <strong>
+                        {{ request.user.first_name|default:request.user.username }}
+                    </strong>
+
+                    <small>
+                        Class Representative
+                    </small>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+    </header>
+
+
+    <!-- ================= CONTENT ================= -->
+
+    <section class="dashboard">
+
+
+        <div class="content-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Create Announcement
+                    </h3>
+
+                    <p>
+                        This announcement will be visible to all students.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                method="POST"
+                class="admin-form"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- TITLE -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        Announcement Title
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Enter announcement title"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- CATEGORY -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        Category
+
+                    </label>
+
+                    <select
+                        name="category"
+                    >
+
+                        <option value="General">
+                            General
+                        </option>
+
+                        <option value="Academic">
+                            Academic
+                        </option>
+
+                        <option value="Meeting">
+                            Class Meeting
+                        </option>
+
+                        <option value="Exam">
+                            Examination
+                        </option>
+
+                        <option value="Urgent">
+                            Urgent
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        Announcement Message
+
+                    </label>
+
+                    <textarea
+                        name="message"
+                        rows="7"
+                        placeholder="Write your announcement here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- IMPORTANT -->
+
+                <div class="form-check">
+
+                    <input
+                        type="checkbox"
+                        name="is_important"
+                        id="isImportant"
+                    >
+
+                    <label
+                        for="isImportant"
+                    >
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        Mark as important announcement
+
+                    </label>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-actions">
+
+                    <a
+                        href="{% url 'admin_dashboard' %}"
+                        class="secondary-btn"
+                    >
+
+                        Cancel
+
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Publish Announcement
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+        <!-- INFO CARD -->
+
+        <div class="welcome-card">
+
+
+            <div class="welcome-text">
+
+
+                <span class="welcome-label">
+
+                    CLASS REP TIP
+
+                </span>
+
+
+                <h2>
+
+                    Keep announcements
+                    clear and useful.
+
+                </h2>
+
+
+                <p>
+
+                    Include important dates, locations and
+                    deadlines so students know exactly what
+                    they need to do.
+
+                </p>
+
+
+            </div>
+
+
+            <div class="welcome-illustration">
+
+
+                <div class="code-window">
+
+
+                    <div class="window-top">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+
+                    <div class="code-content">
+
+
+                        <p>
+
+                            <span>&lt;</span>
+
+                            <b>announcement</b>
+
+                            <span>&gt;</span>
+
+                        </p>
+
+
+                        <p class="indent">
+
+                            <span>inform</span>
+
+                            <span>=</span>
+
+                            <strong>students</strong>
+
+                        </p>
+
+
+                        <p class="indent">
+
+                            <span>important</span>
+
+                            <span>=</span>
+
+                            <strong>true</strong>
+
+                        </p>
+
+
+                        <p>
+
+                            <span>&lt;/</span>
+
+                            <b>announcement</b>
+
+                            <span>&gt;</span>
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <footer class="footer">
+
+        <p>
+
+            ©
+            <span class="current-year"></span>
+
+            ACS Hub · Applied Computer Science
+
+        </p>
+
+
+        <p>
+
+            Class Management Panel 🚀
+
+        </p>
+
+    </footer>
+
+
+</main>
+
+
+<script src="{% static 'js/app.js' %}"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1422 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Assignments | ACS Hub</title>
+
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= MOBILE OVERLAY ================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+></div>
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+        </div>
+
+
+        <div class="logo-text">
+
+            <h2>ACS Hub</h2>
+
+            <span>
+                Applied Computer Science
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+        <p class="nav-title">
+            MAIN
+        </p>
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{% url 'home' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <a
+            href="{% url 'announcements' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Announcements
+            </span>
+
+        </a>
+
+
+
+        <!-- ASSIGNMENTS -->
+
+        <a
+            href="{% url 'assignments' %}"
+            class="nav-link active"
+        >
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Assignments
+            </span>
+
+            {% if assignments %}
+
+                <span class="nav-badge warning">
+                    {{ assignments|length }}
+                </span>
+
+            {% endif %}
+
+        </a>
+
+
+
+        <!-- TIMETABLE -->
+
+        <a
+            href="{% url 'timetable' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <p class="nav-title">
+            ACCOUNT
+        </p>
+
+
+
+        <!-- PROFILE -->
+
+        <a
+            href="{% url 'profile' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                My Profile
+            </span>
+
+        </a>
+
+    </nav>
+
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+
+            <div class="support-icon">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Need Help?
+                </strong>
+
+                <small>
+                    Contact your class admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+    <!-- ================= TOPBAR ================= -->
+
+    <header class="topbar">
+
+
+        <!-- MOBILE MENU -->
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+            type="button"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="page-title">
+
+            <h1>
+                Assignments
+            </h1>
+
+            <p>
+
+                Stay on track 📚
+
+                <span>
+                    Manage your coursework and deadlines.
+                </span>
+
+            </p>
+
+        </div>
+
+
+
+        <!-- TOP ACTIONS -->
+
+        <div class="top-actions">
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search assignments..."
+                >
+
+            </div>
+
+
+
+            <!-- NOTIFICATIONS -->
+
+            <button
+                class="icon-btn"
+                id="notificationBtn"
+                type="button"
+                title="Notifications"
+            >
+
+                <i class="fa-regular fa-bell"></i>
+
+                <span class="notification-dot"></span>
+
+            </button>
+
+
+
+            <!-- PROFILE -->
+
+            <button
+                class="profile-btn"
+                id="profileBtn"
+                type="button"
+            >
+
+                <div class="avatar">
+
+                    {% if request.user.student_profile %}
+
+                        {{ request.user.student_profile.full_name|first|upper }}
+
+                    {% else %}
+
+                        S
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="profile-info">
+
+                    <strong>
+
+                        {% if request.user.student_profile %}
+
+                            {{ request.user.student_profile.full_name }}
+
+                        {% else %}
+
+                            Student
+
+                        {% endif %}
+
+                    </strong>
+
+
+                    <small>
+
+                        {% if request.user.student_profile.role == "class_rep" %}
+
+                            Class Representative
+
+                        {% else %}
+
+                            ACS Student
+
+                        {% endif %}
+
+                    </small>
+
+                </div>
+
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= NOTIFICATION PANEL ================= -->
+
+    <div
+        class="notification-panel"
+        id="notificationPanel"
+    >
+
+        <div class="panel-header">
+
+            <strong>
+                Notifications
+            </strong>
+
+            <span>
+                3 new
+            </span>
+
+        </div>
+
+
+        <div class="notification-item">
+
+            <div class="notification-icon">
+
+                <i class="fa-solid fa-clipboard-check"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    New Assignment
+                </strong>
+
+                <p>
+                    A new assignment has been posted.
+                </p>
+
+                <small>
+                    Recently
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="notification-item">
+
+            <div class="notification-icon">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Announcement
+                </strong>
+
+                <p>
+                    Check the latest class announcement.
+                </p>
+
+                <small>
+                    Recently
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= PROFILE MENU ================= -->
+
+    <div
+        class="profile-menu"
+        id="profileMenu"
+    >
+
+        <a href="{% url 'profile' %}">
+
+            <i class="fa-solid fa-user"></i>
+
+            My Profile
+
+        </a>
+
+
+        <hr>
+
+
+        <a
+            href="{% url 'logout' %}"
+            class="logout-link"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= ASSIGNMENTS ================= -->
+
+    <section class="dashboard">
+
+
+        <!-- ================= WELCOME ================= -->
+
+        <div class="welcome-card searchable">
+
+            <div class="welcome-text">
+
+                <span class="welcome-label">
+                    ACS HUB
+                </span>
+
+
+                <h2>
+
+                    Stay organized.
+                    <br>
+
+                    Beat your deadlines.
+
+                </h2>
+
+
+                <p>
+
+                    Keep track of your assignments,
+                    submission deadlines and coursework
+                    all in one place.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="welcome-illustration">
+
+                <div class="code-window">
+
+                    <div class="window-top">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+
+                    <div class="code-content">
+
+                        <p>
+
+                            <span>&lt;</span>
+
+                            <b>assignment</b>
+
+                            <span>&gt;</span>
+
+                        </p>
+
+
+                        <p class="indent">
+
+                            <span>learn</span>
+
+                            <span>=</span>
+
+                            <strong>true</strong>
+
+                        </p>
+
+
+                        <p class="indent">
+
+                            <span>submit</span>
+
+                            <span>=</span>
+
+                            <strong>on_time</strong>
+
+                        </p>
+
+
+                        <p>
+
+                            <span>&lt;/</span>
+
+                            <b>assignment</b>
+
+                            <span>&gt;</span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card searchable">
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-clipboard-list"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Total Assignments
+                    </span>
+
+                    <h3>
+                        {{ assignments|length }}
+                    </h3>
+
+                    <small>
+                        This semester
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card searchable">
+
+                <div class="stat-icon orange">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Pending
+                    </span>
+
+                    <h3>
+                        {{ assignments|length }}
+                    </h3>
+
+                    <small>
+                        Need attention
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card searchable">
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-check-circle"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Submitted
+                    </span>
+
+                    <h3>
+                        0
+                    </h3>
+
+                    <small>
+                        Completed
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card searchable">
+
+                <div class="stat-icon red">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Overdue
+                    </span>
+
+                    <h3>
+                        0
+                    </h3>
+
+                    <small>
+                        Need attention
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= ASSIGNMENT LIST ================= -->
+
+        <div class="content-card searchable">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Your Assignments
+                    </h3>
+
+                    <p>
+                        Click an assignment to view its details.
+                    </p>
+
+                </div>
+
+
+                <span class="nav-badge warning">
+
+                    {{ assignments|length }}
+
+                </span>
+
+            </div>
+
+
+
+            <div class="assignment-list">
+
+
+                {% if assignments %}
+
+
+                    {% for assignment in assignments %}
+
+
+                        <!-- ================= CLICKABLE ASSIGNMENT ================= -->
+
+                        <div
+                            class="assignment searchable assignment-clickable"
+
+                            data-title="{{ assignment.title|escapejs }}"
+
+                            data-course="{{ assignment.course|default:'Applied Computer Science'|escapejs }}"
+
+                            data-description="{{ assignment.description|default:'No description provided.'|escapejs }}"
+
+                            data-due="{{ assignment.due_date|date:'d M Y, H:i' }}"
+
+                            data-lecturer="{{ assignment.lecturer|default:'Not specified'|escapejs }}"
+
+                            {% if assignment.attachment %}
+
+                                data-attachment="{{ assignment.attachment.url }}"
+
+                            {% endif %}
+                        >
+
+
+                            <!-- DATE -->
+
+                            <div class="assignment-date">
+
+                                <strong>
+                                    {{ assignment.due_date|date:"d" }}
+                                </strong>
+
+                                <span>
+                                    {{ assignment.due_date|date:"M" }}
+                                </span>
+
+                            </div>
+
+
+
+                            <!-- INFORMATION -->
+
+                            <div class="assignment-info">
+
+                                <h4>
+                                    {{ assignment.title }}
+                                </h4>
+
+
+                                <p>
+                                    {{ assignment.course|default:"Applied Computer Science" }}
+                                </p>
+
+
+                                <span class="deadline">
+
+                                    <i class="fa-regular fa-clock"></i>
+
+                                    Due
+                                    {{ assignment.due_date|date:"d M Y, H:i" }}
+
+                                </span>
+
+
+                                <span class="deadline">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                    {{ assignment.lecturer|default:"Not provided" }}
+
+                                </span>
+
+                            </div>
+
+
+
+                            <!-- STATUS -->
+
+                            {% if assignment.is_overdue %}
+
+                                <span class="status pending">
+                                    Overdue
+                                </span>
+
+                            {% elif assignment.status == 'submitted' %}
+
+                                <span class="status completed">
+                                    Submitted
+                                </span>
+
+                            {% else %}
+
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+
+
+                            <!-- ATTACHMENT ICON -->
+
+                            {% if assignment.attachment %}
+
+                                <span
+                                    class="assignment-download"
+                                    title="Attachment available"
+                                >
+
+                                    <i class="fa-solid fa-paperclip"></i>
+
+                                </span>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <!-- ================= EMPTY STATE ================= -->
+
+                    <div class="empty-announcements">
+
+                        <div class="empty-announcement-icon">
+
+                            <i class="fa-solid fa-clipboard-list"></i>
+
+                        </div>
+
+
+                        <h3>
+                            No assignments yet
+                        </h3>
+
+
+                        <p>
+
+                            You don't have any assignments
+                            at the moment.
+
+                        </p>
+
+                    </div>
+
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= STUDY TIPS ================= -->
+
+        <div class="content-card quick-actions-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Study & Assignment Tips
+                    </h3>
+
+                    <p>
+                        Stay ahead of your coursework.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+
+                <div class="quick-action">
+
+                    <div class="quick-icon blue">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                    </div>
+
+                    <span>
+                        Plan ahead
+                    </span>
+
+                </div>
+
+
+
+                <div class="quick-action">
+
+                    <div class="quick-icon purple">
+
+                        <i class="fa-solid fa-list-check"></i>
+
+                    </div>
+
+                    <span>
+                        Track deadlines
+                    </span>
+
+                </div>
+
+
+
+                <div class="quick-action">
+
+                    <div class="quick-icon orange">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                    </div>
+
+                    <span>
+                        Review your work
+                    </span>
+
+                </div>
+
+
+
+                <div class="quick-action">
+
+                    <div class="quick-icon green">
+
+                        <i class="fa-solid fa-check"></i>
+
+                    </div>
+
+                    <span>
+                        Submit on time
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ASSIGNMENT DETAILS MODAL
+    ===================================================== -->
+
+    <div
+        class="assignment-modal-overlay"
+        id="assignmentModal"
+    >
+
+        <div class="assignment-modal">
+
+
+            <!-- CLOSE BUTTON -->
+
+            <button
+                type="button"
+                class="assignment-modal-close"
+                id="assignmentModalClose"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+
+            <!-- MODAL HEADER -->
+
+            <div class="assignment-modal-header">
+
+                <div class="assignment-modal-icon">
+
+                    <i class="fa-solid fa-clipboard-list"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span class="modal-label">
+                        ASSIGNMENT
+                    </span>
+
+                    <h2 id="modalAssignmentTitle">
+                        Assignment Title
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DETAILS -->
+
+            <div class="assignment-modal-details">
+
+
+                <!-- COURSE -->
+
+                <div class="modal-detail">
+
+                    <i class="fa-solid fa-book"></i>
+
+                    <div>
+
+                        <span>
+                            Course
+                        </span>
+
+                        <strong id="modalAssignmentCourse">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- LECTURER -->
+
+                <div class="modal-detail">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <div>
+
+                        <span>
+                            Lecturer
+                        </span>
+
+                        <strong id="modalAssignmentLecturer">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DEADLINE -->
+
+                <div class="modal-detail">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <div>
+
+                        <span>
+                            Submission Deadline
+                        </span>
+
+                        <strong id="modalAssignmentDeadline">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="assignment-modal-description">
+
+                <h3>
+
+                    <i class="fa-solid fa-align-left"></i>
+
+                    Description
+
+                </h3>
+
+
+                <p id="modalAssignmentDescription">
+                    —
+                </p>
+
+            </div>
+
+
+
+            <!-- ATTACHMENT -->
+
+            <div
+                class="assignment-modal-attachment"
+                id="modalAssignmentAttachment"
+                style="display: none;"
+            >
+
+                <a
+                    href="#"
+                    id="modalAttachmentLink"
+                    target="_blank"
+                    class="primary-btn"
+                >
+
+                    <i class="fa-solid fa-download"></i>
+
+                    View Assignment Attachment
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+
+            ©
+
+            <span class="current-year"></span>
+
+            ACS Hub · Applied Computer Science
+
+        </p>
+
+
+        <p>
+            Built for students 🚀
+        </p>
+
+    </footer>
+
+
+</main>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'js/app.js' %}"></script>
+<script>
+
+/* =====================================================
+   ASSIGNMENT POPUP / MODAL
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const assignments = document.querySelectorAll(".assignment-clickable");
+
+    const modal = document.getElementById("assignmentModal");
+
+    const closeButton = document.getElementById("assignmentModalClose");
+
+    const cancelButton = document.getElementById("assignmentModalCancel");
+
+
+    const title = document.getElementById("modalAssignmentTitle");
+
+    const course = document.getElementById("modalAssignmentCourse");
+
+    const lecturer = document.getElementById("modalAssignmentLecturer");
+
+    const due = document.getElementById("modalAssignmentDue");
+
+    const description = document.getElementById("modalAssignmentDescription");
+
+    const attachmentBox = document.getElementById("modalAssignmentAttachment");
+
+    const attachmentLink = document.getElementById("modalAttachmentLink");
+
+
+    /* =========================================
+       OPEN ASSIGNMENT
+    ========================================= */
+
+    assignments.forEach(function (assignment) {
+
+        assignment.addEventListener("click", function (event) {
+
+            /*
+            Prevent clicking the assignment from
+            accidentally triggering other elements.
+            */
+
+            event.stopPropagation();
+
+
+            /* Get assignment information */
+
+            const assignmentTitle =
+                assignment.getAttribute("data-title") || "Assignment";
+
+            const assignmentCourse =
+                assignment.getAttribute("data-course") || "Not provided";
+
+            const assignmentDescription =
+                assignment.getAttribute("data-description") || "No description provided.";
+
+            const assignmentDue =
+                assignment.getAttribute("data-due") || "Not provided";
+
+            const assignmentLecturer =
+                assignment.getAttribute("data-lecturer") || "Not provided";
+
+            const assignmentAttachment =
+                assignment.getAttribute("data-attachment");
+
+
+            /* Put information into modal */
+
+            title.textContent = assignmentTitle;
+
+            course.textContent = assignmentCourse;
+
+            lecturer.textContent = assignmentLecturer;
+
+            due.textContent = assignmentDue;
+
+            description.textContent = assignmentDescription;
+
+
+            /* Attachment */
+
+            if (assignmentAttachment && assignmentAttachment !== "") {
+
+                attachmentLink.href = assignmentAttachment;
+
+                attachmentBox.style.display = "block";
+
+            } else {
+
+                attachmentBox.style.display = "none";
+
+                attachmentLink.removeAttribute("href");
+
+            }
+
+
+            /* Show modal */
+
+            modal.classList.add("show");
+
+            document.body.classList.add("modal-open");
+
+        });
+
+    });
+
+
+    /* =========================================
+       CLOSE MODAL
+    ========================================= */
+
+    function closeAssignmentModal() {
+
+        modal.classList.remove("show");
+
+        document.body.classList.remove("modal-open");
+
+    }
+
+
+    /* Close X button */
+
+    if (closeButton) {
+
+        closeButton.addEventListener("click", function () {
+
+            closeAssignmentModal();
+
+        });
+
+    }
+
+
+    /* Close button */
+
+    if (cancelButton) {
+
+        cancelButton.addEventListener("click", function () {
+
+            closeAssignmentModal();
+
+        });
+
+    }
+
+
+    /* =========================================
+       CLICK OUTSIDE MODAL
+    ========================================= */
+
+    if (modal) {
+
+        modal.addEventListener("click", function (event) {
+
+            if (event.target === modal) {
+
+                closeAssignmentModal();
+
+            }
+
+        });
+
+    }
+
+
+    /* =========================================
+       ESC KEY
+    ========================================= */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeAssignmentModal();
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

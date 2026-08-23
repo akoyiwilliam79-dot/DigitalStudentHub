@@ -1,0 +1,366 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Manage Assignments | ACS Hub</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-laptop-code"></i>
+        </div>
+
+        <div class="logo-text">
+            <h2>ACS Hub</h2>
+            <span>Class Rep Portal</span>
+        </div>
+
+    </div>
+
+
+    <nav class="navigation">
+
+        <p class="nav-title">
+            CLASS REP
+        </p>
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="nav-link"
+        >
+            <i class="fa-solid fa-gauge"></i>
+            <span>Dashboard</span>
+        </a>
+
+
+        <a
+            href="{% url 'post_announcement' %}"
+            class="nav-link"
+        >
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>Post Announcement</span>
+        </a>
+
+
+        <a
+            href="{% url 'post_assignment' %}"
+            class="nav-link"
+        >
+            <i class="fa-solid fa-clipboard-list"></i>
+            <span>Post Assignment</span>
+        </a>
+
+
+        <a
+            href="{% url 'manage_assignments' %}"
+            class="nav-link active"
+        >
+            <i class="fa-solid fa-list-check"></i>
+            <span>Manage Assignments</span>
+        </a>
+
+
+        <p class="nav-title">
+            STUDENT AREA
+        </p>
+
+        <a
+            href="{% url 'home' %}"
+            class="nav-link"
+        >
+            <i class="fa-solid fa-house"></i>
+            <span>Student Dashboard</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+
+<header class="topbar">
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+    >
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+
+    <div class="page-title">
+
+        <h1>
+            Manage Assignments
+        </h1>
+
+        <p>
+            Create, update and manage student coursework.
+        </p>
+
+    </div>
+
+</header>
+
+
+<section class="dashboard">
+
+
+<!-- SUCCESS / ERROR MESSAGES -->
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="message {{ message.tags }}">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+<!-- HEADER CARD -->
+
+<div class="content-card">
+
+    <div class="card-header">
+
+        <div>
+
+            <h3>
+                All Assignments
+            </h3>
+
+            <p>
+                Manage assignments posted to students.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'post_assignment' %}"
+            class="primary-btn"
+        >
+
+            <i class="fa-solid fa-plus"></i>
+
+            Post Assignment
+
+        </a>
+
+    </div>
+
+
+    <div class="assignment-list">
+
+
+        {% if assignments %}
+
+
+            {% for assignment in assignments %}
+
+
+                <div class="assignment searchable">
+
+
+                    <!-- DATE -->
+
+                    <div class="assignment-date">
+
+                        <strong>
+                            {{ assignment.due_date|date:"d" }}
+                        </strong>
+
+                        <span>
+                            {{ assignment.due_date|date:"M" }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- INFO -->
+
+                    <div class="assignment-info">
+
+                        <h4>
+                            {{ assignment.title }}
+                        </h4>
+
+
+                        <p>
+                            {{ assignment.unit }}
+                        </p>
+
+
+                        <p>
+                            {{ assignment.description }}
+                        </p>
+
+
+                        <span class="deadline">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            Due:
+                            {{ assignment.due_date|date:"d M Y, H:i" }}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <span class="status pending">
+
+                        {{ assignment.status }}
+
+                    </span>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="assignment-actions">
+
+                        <a
+                            href="{% url 'edit_assignment' assignment.id %}"
+                            class="edit-btn"
+                            title="Edit Assignment"
+                        >
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'delete_assignment' assignment.id %}"
+                            class="delete-btn"
+                            title="Delete Assignment"
+                        >
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty-announcements">
+
+                <div class="empty-announcement-icon">
+
+                    <i class="fa-solid fa-clipboard-list"></i>
+
+                </div>
+
+
+                <h3>
+                    No assignments yet
+                </h3>
+
+
+                <p>
+                    You haven't posted any assignments yet.
+                </p>
+
+
+                <a
+                    href="{% url 'post_assignment' %}"
+                    class="primary-btn"
+                >
+
+                    Post Your First Assignment
+
+                </a>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+
+</section>
+
+
+<footer class="footer">
+
+    <p>
+        © <span class="current-year"></span>
+        ACS Hub · Applied Computer Science
+    </p>
+
+    <p>
+        Class Rep Portal
+    </p>
+
+</footer>
+
+
+</main>
+
+
+<script src="{% static 'js/app.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1222 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ACS Hub | Applied Computer Science</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= MOBILE OVERLAY ================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+></div>
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+        </div>
+
+
+        <div class="logo-text">
+
+            <h2>
+                ACS Hub
+            </h2>
+
+            <span>
+                Applied Computer Science
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+
+        <p class="nav-title">
+            MAIN
+        </p>
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{% url 'home' %}"
+            class="nav-link active"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+         {% if request.user.student_profile.role == "class_rep" %}
+
+        <a
+           href="{% url 'admin_dashboard' %}"
+           class="nav-link"
+>
+
+        <i class="fa-solid fa-user-shield"></i>
+
+            <span>
+                Class Rep Dashboard
+            </span>
+
+        </a>
+
+         {% endif %}
+
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <a
+            href="{% url 'announcements' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Announcements
+            </span>
+
+            {% if total_announcements > 0 %}
+
+                <span class="nav-badge">
+                    {{ total_announcements }}
+                </span>
+
+            {% endif %}
+
+        </a>
+
+
+
+        <!-- ASSIGNMENTS -->
+
+        <a
+            href="{% url 'assignments' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Assignments
+            </span>
+
+            {% if total_assignments > 0 %}
+
+                <span class="nav-badge warning">
+                    {{ total_assignments }}
+                </span>
+
+            {% endif %}
+
+        </a>
+
+
+
+        <!-- TIMETABLE -->
+
+        <a
+            href="{% url 'timetable' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <p class="nav-title">
+            ACCOUNT
+        </p>
+
+
+
+        <!-- PROFILE -->
+
+        <a
+            href="{% url 'profile' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                My Profile
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+
+            <div class="support-icon">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Need Help?
+                </strong>
+
+                <small>
+                    Contact your class admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+
+<!-- ================= TOPBAR ================= -->
+
+<header class="topbar">
+
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+    >
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-title">
+
+        <h1>
+            Dashboard
+        </h1>
+
+        <p>
+
+            {% if profile %}
+
+                Welcome back, {{ profile.full_name }} 👋
+
+            {% else %}
+
+                Welcome back 👋
+
+            {% endif %}
+
+            <span>
+                Here's what's happening today.
+            </span>
+
+        </p>
+
+    </div>
+
+
+
+    <!-- TOP ACTIONS -->
+
+    <div class="top-actions">
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search..."
+            >
+
+        </div>
+
+
+
+        <!-- NOTIFICATIONS -->
+
+        <button
+            class="icon-btn"
+            id="notificationBtn"
+            title="Notifications"
+        >
+
+            <i class="fa-regular fa-bell"></i>
+
+            {% if notifications %}
+                <span class="notification-dot"></span>
+            {% endif %}
+
+        </button>
+
+
+
+        <!-- PROFILE -->
+
+        <button
+            class="profile-btn"
+            id="profileBtn"
+        >
+
+            <div class="avatar">
+
+                {% if profile %}
+
+                    {{ profile.full_name|first|upper }}
+
+                {% else %}
+
+                    S
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="profile-info">
+
+                <strong>
+
+                    {% if profile %}
+                        {{ profile.full_name }}
+                    {% else %}
+                        Student
+                    {% endif %}
+
+                </strong>
+
+
+                <small>
+
+                   {% if request.user.student_profile.role == "class_rep" %}
+                   Class Representative
+                   {% else %}
+                    ACS Student
+                   {% endif %}
+
+                </small>
+
+            </div>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= NOTIFICATION PANEL ================= -->
+
+<div
+    class="notification-panel"
+    id="notificationPanel"
+>
+
+
+    <div class="panel-header">
+
+        <strong>
+            Notifications
+        </strong>
+
+        <span>
+            {{ notifications|length }} new
+        </span>
+
+    </div>
+
+
+
+    {% for notification in notifications %}
+
+        <div class="notification-item">
+
+
+            <div class="notification-icon">
+
+                {% if notification.notification_type == "Assignment" %}
+
+                    <i class="fa-solid fa-clipboard-check"></i>
+
+                {% elif notification.notification_type == "Announcement" %}
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                {% else %}
+
+                    <i class="fa-solid fa-bell"></i>
+
+                {% endif %}
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    {{ notification.title }}
+                </strong>
+
+                <p>
+                    {{ notification.message }}
+                </p>
+
+                <small>
+
+                    {{ notification.created_at|timesince }}
+                    ago
+
+                </small>
+
+            </div>
+
+        </div>
+
+
+    {% empty %}
+
+        <div class="notification-item">
+
+            <div class="notification-icon">
+
+                <i class="fa-regular fa-bell-slash"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    No new notifications
+                </strong>
+
+                <p>
+                    You're all caught up.
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+
+<!-- ================= PROFILE MENU ================= -->
+
+<div
+    class="profile-menu"
+    id="profileMenu"
+>
+
+
+    <a href="{% url 'profile' %}">
+
+        <i class="fa-solid fa-user"></i>
+
+        My Profile
+
+    </a>
+
+
+    <hr>
+
+
+    <a
+    href="{% url 'logout' %}"
+    class="logout-link"
+     >
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout  
+
+    </a>
+</div>
+
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="dashboard">
+
+
+
+<!-- ================= WELCOME ================= -->
+
+<div class="welcome-card searchable">
+
+
+    <div class="welcome-text">
+
+
+        <span class="welcome-label">
+            ACS HUB
+        </span>
+
+
+        <h2>
+
+            Stay organized.
+            <br>
+            Stay ahead.
+
+        </h2>
+
+
+        <p>
+
+            Everything you need as an Applied
+            Computer Science student, all in one place.
+
+        </p>
+
+
+        <a
+            href="{% url 'announcements' %}"
+            class="primary-btn"
+        >
+
+            Explore Hub
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+
+
+    <div class="welcome-illustration">
+
+
+        <div class="code-window">
+
+
+            <div class="window-top">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+
+            <div class="code-content">
+
+
+                <p>
+
+                    <span>&lt;</span>
+
+                    <b>student</b>
+
+                    <span>&gt;</span>
+
+                </p>
+
+
+                <p class="indent">
+
+                    <span>learn</span>
+
+                    <span>=</span>
+
+                    <strong>true</strong>
+
+                </p>
+
+
+                <p class="indent">
+
+                    <span>build</span>
+
+                    <span>=</span>
+
+                    <strong>true</strong>
+
+                </p>
+
+
+                <p>
+
+                    <span>&lt;/</span>
+
+                    <b>student</b>
+
+                    <span>&gt;</span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= STATISTICS ================= -->
+
+<div class="stats-grid">
+
+
+
+    <!-- TOTAL UNITS -->
+
+    <div class="stat-card searchable">
+
+
+        <div class="stat-icon blue">
+
+            <i class="fa-solid fa-book-open"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Total Units
+            </span>
+
+            <h3>
+                {{ total_units }}
+            </h3>
+
+            <small>
+                This semester
+            </small>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ASSIGNMENTS -->
+
+    <div class="stat-card searchable">
+
+
+        <div class="stat-icon purple">
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Assignments
+            </span>
+
+            <h3>
+                {{ total_assignments }}
+            </h3>
+
+            <small>
+                Pending submission
+            </small>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- UPCOMING -->
+
+    <div class="stat-card searchable">
+
+
+        <div class="stat-icon orange">
+
+            <i class="fa-solid fa-calendar-check"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Upcoming
+            </span>
+
+            <h3>
+                {{ assignments|length }}
+            </h3>
+
+            <small>
+                Upcoming assignments
+            </small>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PROGRESS -->
+
+    <div class="stat-card searchable">
+
+
+        <div class="stat-icon green">
+
+            <i class="fa-solid fa-chart-simple"></i>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Progress
+            </span>
+
+            <h3>
+                —
+            </h3>
+
+            <small>
+                Semester progress
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN CARDS ================= -->
+
+<div class="content-grid">
+
+
+
+<!-- ================= ANNOUNCEMENTS ================= -->
+
+<div class="content-card searchable">
+
+
+    <div class="card-header">
+
+
+        <div>
+
+            <h3>
+                Latest Announcements
+            </h3>
+
+            <p>
+                Stay updated with your class.
+            </p>
+
+        </div>
+
+
+        <a href="{% url 'announcements' %}">
+
+            View all
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+
+
+    <div class="announcement-list">
+
+
+        {% for announcement in announcements %}
+
+
+            <div class="announcement">
+
+
+                <div class="announcement-icon blue">
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                </div>
+
+
+                <div class="announcement-content">
+
+
+                    <h4>
+                        {{ announcement.title }}
+                    </h4>
+
+
+                    <p>
+                        {{ announcement.message }}
+                    </p>
+
+
+                    <span>
+
+                        <i class="fa-regular fa-clock"></i>
+
+                        {{ announcement.created_at|timesince }}
+                        ago
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        {% empty %}
+
+
+            <div class="announcement">
+
+                <div class="announcement-icon blue">
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                </div>
+
+                <div class="announcement-content">
+
+                    <h4>
+                        No announcements
+                    </h4>
+
+                    <p>
+                        There are currently no announcements.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= ASSIGNMENTS ================= -->
+
+<div class="content-card searchable">
+
+
+    <div class="card-header">
+
+
+        <div>
+
+            <h3>
+                Upcoming Assignments
+            </h3>
+
+            <p>
+                Don't miss your deadlines.
+            </p>
+
+        </div>
+
+
+        <a href="{% url 'assignments' %}">
+
+            View all
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+
+
+    <div class="assignment-list">
+
+
+        {% for assignment in assignments %}
+
+
+            <div class="assignment">
+
+
+                <div class="assignment-date">
+
+                    <strong>
+                        {{ assignment.due_date|date:"d" }}
+                    </strong>
+
+                    <span>
+                        {{ assignment.due_date|date:"M" }}
+                    </span>
+
+                </div>
+
+
+
+                <div class="assignment-info">
+
+
+                    <h4>
+                        {{ assignment.unit }}
+                    </h4>
+
+
+                    <p>
+                        {{ assignment.title }}
+                    </p>
+
+
+                    <span class="deadline">
+
+                        <i class="fa-regular fa-clock"></i>
+
+                        Due
+                        {{ assignment.due_date|date:"d M Y, H:i" }}
+
+                    </span>
+
+                </div>
+
+
+
+                <span class="status pending">
+
+                    {{ assignment.status }}
+
+                </span>
+
+            </div>
+
+
+        {% empty %}
+
+
+            <div class="assignment">
+
+                <div class="assignment-info">
+
+                    <h4>
+                        No upcoming assignments
+                    </h4>
+
+                    <p>
+                        You're all caught up.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= QUICK ACCESS ================= -->
+
+<div class="content-card quick-actions-card">
+
+
+    <div class="card-header">
+
+
+        <div>
+
+            <h3>
+                Quick Access
+            </h3>
+
+            <p>
+                Frequently used student tools.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="quick-actions">
+
+
+
+        <!-- RESOURCES -->
+
+        <a
+            href="#"
+            class="quick-action"
+        >
+
+            <div class="quick-icon blue">
+
+                <i class="fa-solid fa-file-arrow-down"></i>
+
+            </div>
+
+            <span>
+                Resources
+            </span>
+
+        </a>
+
+
+
+        <!-- TIMETABLE -->
+
+        <a
+            href="{% url 'timetable' %}"
+            class="quick-action"
+        >
+
+            <div class="quick-icon purple">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+            </div>
+
+            <span>
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <!-- STUDY GROUPS -->
+
+        <a
+            href="#"
+            class="quick-action"
+        >
+
+            <div class="quick-icon orange">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <span>
+                Study Groups
+            </span>
+
+        </a>
+
+
+
+        <!-- DISCUSSION -->
+
+        <a
+            href="#"
+            class="quick-action"
+        >
+
+            <div class="quick-icon green">
+
+                <i class="fa-solid fa-comments"></i>
+
+            </div>
+
+            <span>
+                Discussion
+            </span>
+
+        </a>
+
+
+
+        <!-- HELP -->
+
+        <a
+            href="#"
+            class="quick-action"
+        >
+
+            <div class="quick-icon red">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </div>
+
+            <span>
+                Help Center
+            </span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+
+    <p>
+
+        ©
+
+        <span class="current-year"></span>
+
+        ACS Hub · Applied Computer Science
+
+    </p>
+
+
+    <p>
+
+        Built for students 🚀
+
+    </p>
+
+</footer>
+
+
+
+</main>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'js/app.js' %}"></script>
+
+
+</body>
+
+</html>

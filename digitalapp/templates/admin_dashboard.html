@@ -1,0 +1,788 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Class Rep Dashboard | ACS Hub</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div
+    class="overlay"
+    id="overlay"
+></div>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+        </div>
+
+
+        <div class="logo-text">
+
+            <h2>ACS Hub</h2>
+
+            <span>
+                Class Representative
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav class="navigation">
+
+
+        <p class="nav-title">
+            ADMIN
+        </p>
+
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="nav-link active"
+        >
+
+            <i class="fa-solid fa-gauge-high"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a
+            href="{% url 'post_announcement' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Post Announcement
+            </span>
+
+        </a>
+
+
+        <a
+            href="{% url 'manage_assignments' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Post Assignment
+            </span>
+
+        </a>
+
+
+        <p class="nav-title">
+            STUDENT VIEW
+        </p>
+
+
+        <a
+            href="{% url 'home' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Student Dashboard
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+
+            <div class="support-icon">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Class Representative
+                </strong>
+
+                <small>
+                    Manage class information
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</aside>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+    <header class="topbar">
+
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+        <div class="page-title">
+
+            <h1>
+                Class Rep Dashboard
+            </h1>
+
+            <p>
+
+                Manage your class 👋
+
+                <span>
+                    Post and manage important student information.
+                </span>
+
+            </p>
+
+        </div>
+
+
+        <div class="top-actions">
+
+
+            <a
+                href="{% url 'profile' %}"
+                class="profile-btn"
+            >
+
+                <div class="avatar">
+
+                    {{ request.user.username|first|upper }}
+
+                </div>
+
+
+                <div class="profile-info">
+
+                    <strong>
+                        {{ request.user.first_name|default:request.user.username }}
+                    </strong>
+
+                    <small>
+                        Class Representative
+                    </small>
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+
+    </header>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section class="dashboard">
+
+
+        <div class="welcome-card">
+
+
+            <div class="welcome-text">
+
+
+                <span class="welcome-label">
+                    ADMIN PANEL
+                </span>
+
+
+                <h2>
+
+                    Manage your class.
+                    <br>
+                    Keep everyone informed.
+
+                </h2>
+
+
+                <p>
+
+                    Post announcements, assignments and
+                    important academic updates for your classmates.
+
+                </p>
+
+
+                <a
+                    href="{% url 'create_announcement' %}"
+                    class="primary-btn"
+                >
+
+                    Post Announcement
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+            </div>
+
+
+            <div class="welcome-illustration">
+
+                <div class="code-window">
+
+                    <div class="window-top">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+
+                    <div class="code-content">
+
+                        <p>
+
+                            <span>&lt;</span>
+
+                            <b>class_rep</b>
+
+                            <span>&gt;</span>
+
+                        </p>
+
+
+                        <p class="indent">
+
+                            <span>manage</span>
+
+                            <span>=</span>
+
+                            <strong>true</strong>
+
+                        </p>
+
+
+                        <p class="indent">
+
+                            <span>inform</span>
+
+                            <span>=</span>
+
+                            <strong>true</strong>
+
+                        </p>
+
+
+                        <p>
+
+                            <span>&lt;/</span>
+
+                            <b>class_rep</b>
+
+                            <span>&gt;</span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ================= STATS ================= -->
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Announcements
+                    </span>
+
+                    <h3>
+                        {{ announcements_count }}
+                    </h3>
+
+                    <small>
+                        Active announcements
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-clipboard-list"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Assignments
+                    </span>
+
+                    <h3>
+                        {{ assignments_count }}
+                    </h3>
+
+                    <small>
+                        Posted assignments
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Students
+                    </span>
+
+                    <h3>
+                        {{ students_count }}
+                    </h3>
+
+                    <small>
+                        Registered students
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ================= QUICK ACTIONS ================= -->
+
+        <div class="content-card quick-actions-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Quick Actions
+                    </h3>
+
+                    <p>
+                        Manage class content quickly.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+
+                <a
+                    href="{% url 'create_announcement' %}"
+                    class="quick-action"
+                >
+
+                    <div class="quick-icon blue">
+
+                        <i class="fa-solid fa-bullhorn"></i>
+
+                    </div>
+
+                    <span>
+                        Post Announcement
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="{% url 'manage_assignments' %}"
+                    class="quick-action"
+                >
+
+                    <div class="quick-icon purple">
+
+                        <i class="fa-solid fa-file-circle-plus"></i>
+
+                    </div>
+
+                    <span>
+                        Post Assignment
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="{% url 'announcements' %}"
+                    class="quick-action"
+                >
+
+                    <div class="quick-icon orange">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </div>
+
+                    <span>
+                        View Announcements
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="{% url 'assignments' %}"
+                    class="quick-action"
+                >
+
+                    <div class="quick-icon green">
+
+                        <i class="fa-solid fa-list-check"></i>
+
+                    </div>
+
+                    <span>
+                        View Assignments
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <footer class="footer">
+
+        <p>
+
+            ©
+            <span class="current-year"></span>
+
+            ACS Hub · Applied Computer Science
+
+        </p>
+
+
+        <p>
+            Class Management Panel 🚀
+        </p>
+
+
+    </footer>
+
+
+</main>
+
+
+<script src="{% static 'js/app.js' %}"></script>
+<script>
+
+/* =====================================================
+   ASSIGNMENT POPUP / MODAL
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const assignments = document.querySelectorAll(".assignment-clickable");
+
+    const modal = document.getElementById("assignmentModal");
+
+    const closeButton = document.getElementById("assignmentModalClose");
+
+    const cancelButton = document.getElementById("assignmentModalCancel");
+
+
+    const title = document.getElementById("modalAssignmentTitle");
+
+    const course = document.getElementById("modalAssignmentCourse");
+
+    const lecturer = document.getElementById("modalAssignmentLecturer");
+
+    const due = document.getElementById("modalAssignmentDue");
+
+    const description = document.getElementById("modalAssignmentDescription");
+
+    const attachmentBox = document.getElementById("modalAssignmentAttachment");
+
+    const attachmentLink = document.getElementById("modalAttachmentLink");
+
+
+    /* =========================================
+       OPEN ASSIGNMENT
+    ========================================= */
+
+    assignments.forEach(function (assignment) {
+
+        assignment.addEventListener("click", function (event) {
+
+            /*
+            Prevent clicking the assignment from
+            accidentally triggering other elements.
+            */
+
+            event.stopPropagation();
+
+
+            /* Get assignment information */
+
+            const assignmentTitle =
+                assignment.getAttribute("data-title") || "Assignment";
+
+            const assignmentCourse =
+                assignment.getAttribute("data-course") || "Not provided";
+
+            const assignmentDescription =
+                assignment.getAttribute("data-description") || "No description provided.";
+
+            const assignmentDue =
+                assignment.getAttribute("data-due") || "Not provided";
+
+            const assignmentLecturer =
+                assignment.getAttribute("data-lecturer") || "Not provided";
+
+            const assignmentAttachment =
+                assignment.getAttribute("data-attachment");
+
+
+            /* Put information into modal */
+
+            title.textContent = assignmentTitle;
+
+            course.textContent = assignmentCourse;
+
+            lecturer.textContent = assignmentLecturer;
+
+            due.textContent = assignmentDue;
+
+            description.textContent = assignmentDescription;
+
+
+            /* Attachment */
+
+            if (assignmentAttachment && assignmentAttachment !== "") {
+
+                attachmentLink.href = assignmentAttachment;
+
+                attachmentBox.style.display = "block";
+
+            } else {
+
+                attachmentBox.style.display = "none";
+
+                attachmentLink.removeAttribute("href");
+
+            }
+
+
+            /* Show modal */
+
+            modal.classList.add("show");
+
+            document.body.classList.add("modal-open");
+
+        });
+
+    });
+
+
+    /* =========================================
+       CLOSE MODAL
+    ========================================= */
+
+    function closeAssignmentModal() {
+
+        modal.classList.remove("show");
+
+        document.body.classList.remove("modal-open");
+
+    }
+
+
+    /* Close X button */
+
+    if (closeButton) {
+
+        closeButton.addEventListener("click", function () {
+
+            closeAssignmentModal();
+
+        });
+
+    }
+
+
+    /* Close button */
+
+    if (cancelButton) {
+
+        cancelButton.addEventListener("click", function () {
+
+            closeAssignmentModal();
+
+        });
+
+    }
+
+
+    /* =========================================
+       CLICK OUTSIDE MODAL
+    ========================================= */
+
+    if (modal) {
+
+        modal.addEventListener("click", function (event) {
+
+            if (event.target === modal) {
+
+                closeAssignmentModal();
+
+            }
+
+        });
+
+    }
+
+
+    /* =========================================
+       ESC KEY
+    ========================================= */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeAssignmentModal();
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

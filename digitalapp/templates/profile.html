@@ -1,0 +1,800 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Profile | ACS Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="overlay" id="overlay"></div>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-laptop-code"></i>
+        </div>
+
+        <div class="logo-text">
+
+            <h2>ACS Hub</h2>
+
+            <span>
+                Applied Computer Science
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav class="navigation">
+
+        <p class="nav-title">
+            MAIN
+        </p>
+
+
+        <a href="/" class="nav-link">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <a href="{% url 'announcements' %}" class="nav-link">
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Announcements
+            </span>
+
+            <span class="nav-badge">
+                3
+            </span>
+
+        </a>
+
+
+        <a href="{% url 'assignments' %}" class="nav-link">
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Assignments
+            </span>
+
+            <span class="nav-badge warning">
+                4
+            </span>
+
+        </a>
+
+
+        <a href="{% url 'timetable' %}" class="nav-link">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <p class="nav-title">
+            ACCOUNT
+        </p>
+
+
+        <a href="{% url 'profile' %}" class="nav-link active">
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                My Profile
+            </span>
+
+        </a>
+
+
+        
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+
+            <div class="support-icon">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Need Help?
+                </strong>
+
+                <small>
+                    Contact your class admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main-content">
+
+
+<header class="topbar">
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+    >
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+    <div class="page-title">
+
+        <h1>
+            My Profile
+        </h1>
+
+        <p>
+
+            Manage your student information 👤
+
+            <span>
+                Keep your profile up to date.
+            </span>
+
+        </p>
+
+    </div>
+
+
+    <div class="top-actions">
+
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search..."
+            >
+
+        </div>
+
+
+        <button
+            class="icon-btn"
+            id="notificationBtn"
+            title="Notifications"
+        >
+
+            <i class="fa-regular fa-bell"></i>
+
+            <span class="notification-dot"></span>
+
+        </button>
+
+
+        <button
+            class="profile-btn"
+            id="profileBtn"
+        >
+
+            <div class="avatar">
+                S
+            </div>
+
+            <div class="profile-info">
+
+                <strong>
+                    Student
+                </strong>
+
+                <small>
+                    ACS Student
+                </small>
+
+            </div>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= PROFILE ================= -->
+
+<section class="dashboard">
+
+
+    <!-- PROFILE HEADER -->
+
+    <div class="profile-cover-card">
+
+        <div class="profile-cover">
+
+            <div class="profile-avatar-large">
+                S
+            </div>
+
+        </div>
+
+
+        <div class="profile-header-content">
+
+            <div>
+
+                <h2>
+                    Student
+                </h2>
+
+                <p>
+                    Applied Computer Science Student
+                </p>
+
+            </div>
+
+
+            <a
+               href="{% url 'edit_profile' %}"
+               class="primary-btn"
+            >
+
+              <i class="fa-solid fa-pen"></i>
+
+              Edit Profile
+
+            </a><br><br>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PROFILE GRID -->
+
+    <div class="profile-grid">
+
+
+        <!-- PERSONAL INFORMATION -->
+
+        <div class="content-card searchable">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Personal Information
+                    </h3>
+
+                    <p>
+                        Your basic student information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-details">
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Full Name
+                        </span>
+
+                        <strong>
+                             {{ profile.full_name }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Email Address
+                        </span>
+
+                        <strong>
+                           {{ profile.email|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Phone Number
+                        </span>
+
+                        <strong>
+                            {{ profile.phone|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Location
+                        </span>
+
+                        <strong>
+                            {{ profile.location|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ACADEMIC INFORMATION -->
+
+        <div class="content-card searchable">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Academic Information
+                    </h3>
+
+                    <p>
+                        Your university details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-details">
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Programme
+                        </span>
+
+                        <strong>
+                            {{ profile.programme|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+
+                        <i class="fa-solid fa-building-columns"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            University
+                        </span>
+
+                        <strong>
+                            {{ profile.university|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+
+                        <i class="fa-solid fa-id-card"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Registration Number
+                        </span>
+
+                        <strong>
+                            {{ profile.registration_number|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Year of Study
+                        </span>
+
+                        <strong>
+                            {{ profile.year_of_study|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ACCOUNT STATUS -->
+
+    <div class="content-card searchable">
+
+
+        <div class="card-header">
+
+            <div>
+
+                <h3>
+                    Account Information
+                </h3>
+
+                <p>
+                    Overview of your ACS Hub account.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="account-status-grid">
+
+
+            <div class="account-status">
+
+                <div class="status-icon green">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Account Status
+                    </span>
+
+                    <strong>
+                        {{ profile.account_status|default:"Unknown" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="account-status">
+
+                <div class="status-icon blue">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Semester
+                    </span>
+
+                    <strong>
+                        {{ profile.semester|default:"Not provided" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="account-status">
+
+                <div class="status-icon purple">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Security
+                    </span>
+
+                    <strong>
+                        {{ profile.security_status|default:"Unknown" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PROFILE TIP -->
+
+    <div class="welcome-card searchable">
+
+
+        <div class="welcome-text">
+
+            <span class="welcome-label">
+                PROFILE
+            </span>
+
+
+            <h2>
+                Keep your information updated.
+            </h2>
+
+
+            <p>
+                Accurate profile information helps your
+                university and ACS Hub provide you with
+                the right academic information.
+            </p>
+
+        </div>
+
+
+        <div class="welcome-illustration">
+
+            <div class="code-window">
+
+                <div class="window-top">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+
+                <div class="code-content">
+
+                    <p>
+
+                        <span>&lt;</span>
+                        <b>student</b>
+                        <span>&gt;</span>
+
+                    </p>
+
+
+                    <p class="indent">
+
+                        <span>status</span>
+                        <span>=</span>
+                        <strong>active</strong>
+
+                    </p>
+
+
+                    <p class="indent">
+
+                        <span>learn</span>
+                        <span>=</span>
+                        <strong>true</strong>
+
+                    </p>
+
+
+                    <p>
+
+                        <span>&lt;/</span>
+                        <b>student</b>
+                        <span>&gt;</span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <p>
+
+        ©
+        <span class="current-year"></span>
+
+        ACS Hub · Applied Computer Science
+
+    </p>
+
+
+    <p>
+        Built for students 🚀
+    </p>
+
+</footer>
+
+
+</main>
+
+
+
+<script src="{% static 'js/app.js' %}"></script>
+
+</body>
+
+</html>

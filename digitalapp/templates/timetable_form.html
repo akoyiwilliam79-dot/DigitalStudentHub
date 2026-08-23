@@ -1,0 +1,889 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        ACS Hub | Timetable Form
+    </title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= MOBILE OVERLAY ================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+></div>
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+        </div>
+
+
+        <div class="logo-text">
+
+            <h2>
+                ACS Hub
+            </h2>
+
+            <span>
+                Applied Computer Science
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+
+        <p class="nav-title">
+            MAIN
+        </p>
+
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{% url 'home' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+
+        <!-- CLASS REP DASHBOARD -->
+
+        {% if request.user.student_profile.role == "class_rep" %}
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <span>
+                Class Rep Dashboard
+            </span>
+
+        </a>
+
+        {% endif %}
+
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <a
+            href="{% url 'announcements' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Announcements
+            </span>
+
+            {% if total_announcements > 0 %}
+
+                <span class="nav-badge">
+                    {{ total_announcements }}
+                </span>
+
+            {% endif %}
+
+        </a>
+
+
+
+        <!-- ASSIGNMENTS -->
+
+        <a
+            href="{% url 'assignments' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Assignments
+            </span>
+
+            {% if total_assignments > 0 %}
+
+                <span class="nav-badge warning">
+                    {{ total_assignments }}
+                </span>
+
+            {% endif %}
+
+        </a>
+
+
+
+        <!-- TIMETABLE -->
+
+        <a
+            href="{% url 'timetable' %}"
+            class="nav-link active"
+        >
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <p class="nav-title">
+            ACCOUNT
+        </p>
+
+
+
+        <!-- PROFILE -->
+
+        <a
+            href="{% url 'profile' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                My Profile
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+
+            <div class="support-icon">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Need Help?
+                </strong>
+
+                <small>
+                    Contact your class admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+
+<!-- ================= TOPBAR ================= -->
+
+<header class="topbar">
+
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+    >
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-title">
+
+        <h1>
+            Timetable
+        </h1>
+
+        <p>
+
+            {% if profile %}
+
+                {{ profile.full_name }}
+
+            {% else %}
+
+                Student
+
+            {% endif %}
+
+            <span>
+                Add or update your class timetable.
+            </span>
+
+        </p>
+
+    </div>
+
+
+
+    <!-- TOP ACTIONS -->
+
+    <div class="top-actions">
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search..."
+            >
+
+        </div>
+
+
+
+        <!-- NOTIFICATIONS -->
+
+        <button
+            class="icon-btn"
+            id="notificationBtn"
+            title="Notifications"
+        >
+
+            <i class="fa-regular fa-bell"></i>
+
+            {% if notifications %}
+
+                <span class="notification-dot"></span>
+
+            {% endif %}
+
+        </button>
+
+
+
+        <!-- PROFILE -->
+
+        <button
+            class="profile-btn"
+            id="profileBtn"
+        >
+
+            <div class="avatar">
+
+                {% if profile %}
+
+                    {{ profile.full_name|first|upper }}
+
+                {% else %}
+
+                    S
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="profile-info">
+
+                <strong>
+
+                    {% if profile %}
+
+                        {{ profile.full_name }}
+
+                    {% else %}
+
+                        Student
+
+                    {% endif %}
+
+                </strong>
+
+
+                <small>
+
+                    {% if request.user.student_profile.role == "class_rep" %}
+
+                        Class Representative
+
+                    {% else %}
+
+                        ACS Student
+
+                    {% endif %}
+
+                </small>
+
+            </div>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= NOTIFICATION PANEL ================= -->
+
+<div
+    class="notification-panel"
+    id="notificationPanel"
+>
+
+
+    <div class="panel-header">
+
+        <strong>
+            Notifications
+        </strong>
+
+        <span>
+            {{ notifications|length }} new
+        </span>
+
+    </div>
+
+
+
+    {% for notification in notifications %}
+
+        <div class="notification-item">
+
+
+            <div class="notification-icon">
+
+                {% if notification.notification_type == "Assignment" %}
+
+                    <i class="fa-solid fa-clipboard-check"></i>
+
+                {% elif notification.notification_type == "Announcement" %}
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                {% else %}
+
+                    <i class="fa-solid fa-bell"></i>
+
+                {% endif %}
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    {{ notification.title }}
+                </strong>
+
+                <p>
+                    {{ notification.message }}
+                </p>
+
+                <small>
+
+                    {{ notification.created_at|timesince }}
+                    ago
+
+                </small>
+
+            </div>
+
+        </div>
+
+
+    {% empty %}
+
+
+        <div class="notification-item">
+
+            <div class="notification-icon">
+
+                <i class="fa-regular fa-bell-slash"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    No new notifications
+                </strong>
+
+                <p>
+                    You're all caught up.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    {% endfor %}
+
+</div>
+
+
+
+<!-- ================= PROFILE MENU ================= -->
+
+<div
+    class="profile-menu"
+    id="profileMenu"
+>
+
+
+    <a href="{% url 'profile' %}">
+
+        <i class="fa-solid fa-user"></i>
+
+        My Profile
+
+    </a>
+
+
+    <hr>
+
+
+    <a
+        href="{% url 'logout' %}"
+        class="logout-link"
+    >
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </a>
+
+</div>
+
+
+
+<!-- ================= TIMETABLE FORM ================= -->
+
+<section class="dashboard">
+
+
+    <!-- ================= FORM HEADER ================= -->
+
+    <div class="content-card searchable">
+
+
+        <div class="card-header">
+
+
+            <div>
+
+                <h3>
+
+                    {% if form.instance.pk %}
+
+                        Edit Timetable
+
+                    {% else %}
+
+                        Add Timetable
+
+                    {% endif %}
+
+                </h3>
+
+
+                <p>
+
+                    {% if form.instance.pk %}
+
+                        Update the timetable information below.
+
+                    {% else %}
+
+                        Upload a timetable for your Applied Computer Science class.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'timetable' %}"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Timetable
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= FORM CARD ================= -->
+
+    <div class="content-card searchable">
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="timetable-form"
+        >
+
+            {% csrf_token %}
+
+
+
+            <!-- ================= FORM ERRORS ================= -->
+
+            {% if form.non_field_errors %}
+
+            <div class="form-error">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <div>
+
+                    {% for error in form.non_field_errors %}
+
+                        <p>
+                            {{ error }}
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+
+            <!-- ================= TITLE ================= -->
+
+            <div class="form-group">
+
+                <label for="{{ form.title.id_for_label }}">
+
+                    <i class="fa-solid fa-heading"></i>
+
+                    Timetable Title
+
+                </label>
+
+
+                {{ form.title }}
+
+
+                {% if form.title.errors %}
+
+                    <div class="field-error">
+
+                        {% for error in form.title.errors %}
+
+                            <span>
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <small>
+                    Example: Semester 1 Timetable
+                </small>
+
+            </div>
+
+
+
+            <!-- ================= IMAGE ================= -->
+
+            <div class="form-group">
+
+                <label for="{{ form.image.id_for_label }}">
+
+                    <i class="fa-solid fa-image"></i>
+
+                    Timetable Image
+
+                </label>
+
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">
+
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                    </div>
+
+
+                    <div class="upload-content">
+
+                        <strong>
+                            Upload timetable image
+                        </strong>
+
+                        <span>
+                            PNG, JPG or JPEG
+                        </span>
+
+                    </div>
+
+
+                    {{ form.image }}
+
+                </div>
+
+
+                {% if form.image.errors %}
+
+                    <div class="field-error">
+
+                        {% for error in form.image.errors %}
+
+                            <span>
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- ================= CURRENT IMAGE ================= -->
+
+            {% if form.instance.image %}
+
+            <div class="current-image">
+
+
+                <div class="current-image-header">
+
+                    <strong>
+                        Current Timetable
+                    </strong>
+
+                </div>
+
+
+                <img
+                    src="{{ form.instance.image.url }}"
+                    alt="{{ form.instance.title }}"
+                    class="timetable-image"
+                >
+
+            </div>
+
+            {% endif %}
+
+
+
+            <!-- ================= FORM ACTIONS ================= -->
+
+            <div class="form-actions">
+
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+
+                    {% if form.instance.pk %}
+
+                        Update Timetable
+
+                    {% else %}
+
+                        Save Timetable
+
+                    {% endif %}
+
+                </button>
+
+
+
+                <a
+                    href="{% url 'timetable' %}"
+                    class="secondary-btn"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+
+    <p>
+
+        ©
+
+        <span class="current-year"></span>
+
+        ACS Hub · Applied Computer Science
+
+    </p>
+
+
+    <p>
+
+        Built for students 🚀
+
+    </p>
+
+</footer>
+
+
+
+</main>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'js/app.js' %}"></script>
+
+
+</body>
+
+</html>

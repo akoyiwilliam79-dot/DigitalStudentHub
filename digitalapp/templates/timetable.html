@@ -1,0 +1,1107 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ACS Hub | Timetable</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= MOBILE OVERLAY ================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+></div>
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+        </div>
+
+
+        <div class="logo-text">
+
+            <h2>
+                ACS Hub
+            </h2>
+
+            <span>
+                Applied Computer Science
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+
+        <p class="nav-title">
+            MAIN
+        </p>
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{% url 'home' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        {% if request.user.student_profile.role == "class_rep" %}
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <span>
+                Class Rep Dashboard
+            </span>
+
+        </a>
+
+        {% endif %}
+
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <a
+            href="{% url 'announcements' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            <span>
+                Announcements
+            </span>
+
+        </a>
+
+
+
+        <!-- ASSIGNMENTS -->
+
+        <a
+            href="{% url 'assignments' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-clipboard-list"></i>
+
+            <span>
+                Assignments
+            </span>
+
+        </a>
+
+
+
+        <!-- TIMETABLE -->
+
+        <a
+            href="{% url 'timetable' %}"
+            class="nav-link active"
+        >
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>
+                Timetable
+            </span>
+
+        </a>
+
+
+
+        <p class="nav-title">
+            ACCOUNT
+        </p>
+
+
+
+        <!-- PROFILE -->
+
+        <a
+            href="{% url 'profile' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                My Profile
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="support-box">
+
+            <div class="support-icon">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Need Help?
+                </strong>
+
+                <small>
+                    Contact your class admin
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+    <!-- ================= TOPBAR ================= -->
+
+    <header class="topbar">
+
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="page-title">
+
+            <h1>
+                Timetable
+            </h1>
+
+            <p>
+                View your Applied Computer Science class timetable.
+            </p>
+
+        </div>
+
+
+
+        <!-- TOP ACTIONS -->
+
+        <div class="top-actions">
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search..."
+                >
+
+            </div>
+
+
+
+            <!-- NOTIFICATIONS -->
+
+            <button
+                class="icon-btn"
+                id="notificationBtn"
+                title="Notifications"
+            >
+
+                <i class="fa-regular fa-bell"></i>
+
+            </button>
+
+
+
+            <!-- PROFILE -->
+
+            <button
+                class="profile-btn"
+                id="profileBtn"
+            >
+
+                <div class="avatar">
+
+                    {% if request.user.student_profile %}
+
+                        {{ request.user.student_profile.full_name|first|upper }}
+
+                    {% else %}
+
+                        S
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="profile-info">
+
+                    <strong>
+
+                        {% if request.user.student_profile %}
+
+                            {{ request.user.student_profile.full_name }}
+
+                        {% else %}
+
+                            Student
+
+                        {% endif %}
+
+                    </strong>
+
+
+                    <small>
+
+                        {% if request.user.student_profile.role == "class_rep" %}
+
+                            Class Representative
+
+                        {% else %}
+
+                            ACS Student
+
+                        {% endif %}
+
+                    </small>
+
+                </div>
+
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= PROFILE MENU ================= -->
+
+    <div
+        class="profile-menu"
+        id="profileMenu"
+    >
+
+        <a href="{% url 'profile' %}">
+
+            <i class="fa-solid fa-user"></i>
+
+            My Profile
+
+        </a>
+
+
+        <hr>
+
+
+        <a
+            href="{% url 'logout' %}"
+            class="logout-link"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= TIMETABLE ================= -->
+
+    <section class="dashboard">
+
+
+        <!-- PAGE INTRO -->
+
+        <div class="welcome-card searchable">
+
+
+            <div class="welcome-text">
+
+                <span class="welcome-label">
+                    ACS HUB
+                </span>
+
+
+                <h2>
+
+                    Your class.
+                    <br>
+                    Your schedule.
+
+                </h2>
+
+
+                <p>
+
+                    Keep track of your Applied Computer Science
+                    classes, lecture times and weekly schedule.
+
+                </p>
+
+            </div>
+
+
+            <div class="welcome-illustration">
+
+                <div class="code-window">
+
+                    <div class="window-top">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+
+                    <div class="code-content">
+
+                        <p>
+
+                            <span>&lt;</span>
+
+                            <b>timetable</b>
+
+                            <span>&gt;</span>
+
+                        </p>
+
+
+                        <p class="indent">
+
+                            <span>classes</span>
+
+                            <span>=</span>
+
+                            <strong>weekly</strong>
+
+                        </p>
+
+
+                        <p class="indent">
+
+                            <span>course</span>
+
+                            <span>=</span>
+
+                            <strong>ACS</strong>
+
+                        </p>
+
+
+                        <p>
+
+                            <span>&lt;/</span>
+
+                            <b>timetable</b>
+
+                            <span>&gt;</span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= ADD BUTTON ================= -->
+
+        {% if request.user.student_profile.role == "class_rep" %}
+
+            <div style="margin-bottom: 20px;">
+
+                <a
+                    href="{% url 'timetable_create' %}"
+                    class="primary-btn"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Timetable
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+
+        <!-- ================= TIMETABLE CARD ================= -->
+
+        <div class="content-card searchable">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Class Timetable
+                    </h3>
+
+                    <p>
+                        Your current Applied Computer Science timetable.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= TIMETABLE LIST ================= -->
+
+            {% if timetables %}
+
+
+                {% for timetable in timetables %}
+
+
+                    <div class="timetable-item">
+
+
+                        <!-- TITLE -->
+
+                        {% if timetable.title %}
+
+                            <h4>
+
+                                {{ timetable.title }}
+
+                            </h4>
+
+                        {% endif %}
+
+
+
+                        <!-- IMAGE -->
+
+                        {% if timetable.image %}
+
+                            <div
+                                class="timetable-image-container"
+                                onclick="openTimetableModal('{{ timetable.image.url }}', '{{ timetable.title|escapejs }}')"
+                                style="cursor: pointer;"
+                                title="Click to view timetable"
+                            >
+
+                                <img
+                                    src="{{ timetable.image.url }}"
+                                    alt="{{ timetable.title }}"
+                                    class="timetable-image"
+                                >
+
+                            </div>
+
+                            <p
+                                style="
+                                    text-align: center;
+                                    margin-top: 10px;
+                                    color: #777;
+                                    font-size: 13px;
+                                "
+                            >
+
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+
+                                Click timetable to view full size
+
+                            </p>
+
+                        {% else %}
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+
+                                    <i class="fa-regular fa-calendar-xmark"></i>
+
+                                </div>
+
+
+                                <h3>
+                                    No timetable image
+                                </h3>
+
+
+                                <p>
+
+                                    A timetable has been created but no image
+                                    has been uploaded yet.
+
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+
+
+                        <!-- ================= CRUD ACTIONS ================= -->
+
+                        {% if request.user.student_profile.role == "class_rep" %}
+
+                            <div
+                                class="timetable-actions"
+                                style="
+                                    display: flex;
+                                    gap: 10px;
+                                    margin-top: 20px;
+                                "
+                            >
+
+
+                                <!-- EDIT -->
+
+                                <a
+                                    href="{% url 'timetable_update' timetable.pk %}"
+                                    class="primary-btn"
+                                >
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                    Edit
+
+                                </a>
+
+
+
+                                <!-- DELETE -->
+
+                                <a
+                                    href="{% url 'timetable_delete' timetable.pk %}"
+                                    class="delete-btn"
+                                >
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                    Delete
+
+                                </a>
+
+
+                            </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                    <hr
+                        style="
+                            margin: 30px 0;
+                            border: none;
+                            border-top: 1px solid #eee;
+                        "
+                    >
+
+
+                {% endfor %}
+
+
+
+            {% else %}
+
+
+                <!-- ================= EMPTY STATE ================= -->
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+
+                        <i class="fa-regular fa-calendar-xmark"></i>
+
+                    </div>
+
+
+                    <h3>
+                        No Timetable Available
+                    </h3>
+
+
+                    <p>
+
+                        Your class timetable has not been uploaded yet.
+
+                    </p>
+
+
+                    {% if request.user.student_profile.role == "class_rep" %}
+
+                        <br>
+
+                        <a
+                            href="{% url 'timetable_create' %}"
+                            class="primary-btn"
+                        >
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Upload Timetable
+
+                        </a>
+
+                    {% endif %}
+
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+
+        <!-- ================= TIMETABLE INFORMATION ================= -->
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card searchable">
+
+                <div class="stat-icon blue">
+
+                    <i class="fa-solid fa-calendar-week"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Schedule
+                    </span>
+
+                    <h3>
+                        Weekly
+                    </h3>
+
+                    <small>
+                        Class timetable
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card searchable">
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Course
+                    </span>
+
+                    <h3>
+                        ACS
+                    </h3>
+
+                    <small>
+                        Applied Computer Science
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card searchable">
+
+                <div class="stat-icon orange">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Classes
+                    </span>
+
+                    <h3>
+                        Check Above
+                    </h3>
+
+                    <small>
+                        See timetable for details
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card searchable">
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Student
+                    </span>
+
+                    <h3>
+                        ACS
+                    </h3>
+
+                    <small>
+                        Stay organized
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+
+            ©
+
+            <span class="current-year"></span>
+
+            ACS Hub · Applied Computer Science
+
+        </p>
+
+
+        <p>
+            Built for students 🚀
+        </p>
+
+    </footer>
+
+
+</main>
+
+
+
+<!-- ====================================================== -->
+<!-- TIMETABLE IMAGE MODAL -->
+<!-- ====================================================== -->
+
+<div
+    class="timetable-modal"
+    id="timetableModal"
+    onclick="closeTimetableModal(event)"
+>
+
+    <div
+        class="timetable-modal-content"
+        onclick="event.stopPropagation()"
+    >
+
+        <!-- CLOSE BUTTON -->
+
+        <button
+            class="timetable-modal-close"
+            onclick="closeTimetableModal()"
+            title="Close"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+
+        <!-- TITLE -->
+
+        <div class="timetable-modal-header">
+
+            <h3 id="timetableModalTitle">
+                Timetable
+            </h3>
+
+        </div>
+
+
+        <!-- IMAGE -->
+
+        <div class="timetable-modal-image-wrapper">
+
+            <img
+                id="timetableModalImage"
+                src=""
+                alt="Timetable"
+            >
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="timetable-modal-footer">
+
+            <span>
+
+                <i class="fa-solid fa-hand-pointer"></i>
+
+                Click outside to close
+
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'js/app.js' %}"></script>
+
+
+<script>
+
+/* =====================================================
+   TIMETABLE IMAGE MODAL
+===================================================== */
+
+function openTimetableModal(imageUrl, title) {
+
+    const modal = document.getElementById("timetableModal");
+
+    const image = document.getElementById("timetableModalImage");
+
+    const modalTitle = document.getElementById("timetableModalTitle");
+
+
+    if (!modal || !image) {
+        return;
+    }
+
+
+    image.src = imageUrl;
+
+    modalTitle.textContent = title || "Class Timetable";
+
+
+    modal.classList.add("show");
+
+
+    document.body.classList.add("modal-open");
+
+}
+
+
+
+/* =====================================================
+   CLOSE MODAL
+===================================================== */
+
+function closeTimetableModal(event) {
+
+    if (
+        event &&
+        event.target &&
+        event.target.id !== "timetableModal"
+    ) {
+
+        return;
+
+    }
+
+
+    const modal = document.getElementById("timetableModal");
+
+    const image = document.getElementById("timetableModalImage");
+
+
+    if (!modal) {
+        return;
+    }
+
+
+    modal.classList.remove("show");
+
+
+    document.body.classList.remove("modal-open");
+
+
+    if (image) {
+
+        image.src = "";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   ESC KEY TO CLOSE
+===================================================== */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeTimetableModal();
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>
