@@ -1059,3 +1059,195 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================================
+       PROFILE DROPDOWN
+    ===================================================== */
+
+    const profileBtn = document.getElementById("profileBtn");
+    const profileMenu = document.getElementById("profileMenu");
+
+    if (profileBtn && profileMenu) {
+
+        profileBtn.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+            profileMenu.classList.toggle("show");
+
+        });
+
+
+        // Prevent clicks inside the menu from closing it
+        profileMenu.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+        });
+
+
+        // Close when clicking anywhere else
+        document.addEventListener("click", function () {
+
+            profileMenu.classList.remove("show");
+
+        });
+
+    }
+
+
+
+    /* =====================================================
+       NOTIFICATION DROPDOWN
+    ===================================================== */
+
+    const notificationBtn =
+        document.getElementById("notificationBtn");
+
+    const notificationPanel =
+        document.getElementById("notificationPanel");
+
+
+    if (notificationBtn && notificationPanel) {
+
+        notificationBtn.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+            notificationPanel.classList.toggle("show");
+
+        });
+
+
+        notificationPanel.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+        });
+
+    }
+
+
+
+    /* =====================================================
+       CLOSE DROPDOWNS WHEN CLICKING OUTSIDE
+    ===================================================== */
+
+    document.addEventListener("click", function () {
+
+        if (profileMenu) {
+            profileMenu.classList.remove("show");
+        }
+
+        if (notificationPanel) {
+            notificationPanel.classList.remove("show");
+        }
+
+    });
+
+
+
+    /* =====================================================
+       MOBILE SIDEBAR
+    ===================================================== */
+
+    const menuBtn =
+        document.getElementById("menuBtn");
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    const overlay =
+        document.getElementById("overlay");
+
+
+    if (menuBtn && sidebar) {
+
+        menuBtn.addEventListener("click", function () {
+
+            sidebar.classList.toggle("open");
+
+            if (overlay) {
+                overlay.classList.toggle("show");
+            }
+
+        });
+
+    }
+
+
+    if (overlay) {
+
+        overlay.addEventListener("click", function () {
+
+            sidebar.classList.remove("open");
+
+            overlay.classList.remove("show");
+
+        });
+
+    }
+
+
+
+    /* =====================================================
+       SEARCH
+    ===================================================== */
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+
+    if (searchInput) {
+
+        searchInput.addEventListener("input", function () {
+
+            const searchValue =
+                this.value.toLowerCase().trim();
+
+            const searchableItems =
+                document.querySelectorAll(".searchable");
+
+
+            searchableItems.forEach(function (item) {
+
+                const text =
+                    item.textContent.toLowerCase();
+
+                if (text.includes(searchValue)) {
+
+                    item.style.display = "";
+
+                } else {
+
+                    item.style.display = "none";
+
+                }
+
+            });
+
+        });
+
+    }
+
+
+
+    /* =====================================================
+       CURRENT YEAR
+    ===================================================== */
+
+    const yearElements =
+        document.querySelectorAll(".current-year");
+
+
+    yearElements.forEach(function (element) {
+
+        element.textContent =
+            new Date().getFullYear();
+
+    });
+
+});

@@ -228,6 +228,20 @@
 
         </a>
 
+           <a
+            href="{% url 'logout' %}"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+        
+
 
     </nav>
 
@@ -519,29 +533,21 @@
     id="profileMenu"
 >
 
-
     <a href="{% url 'profile' %}">
-
         <i class="fa-solid fa-user"></i>
-
         My Profile
-
     </a>
-
 
     <hr>
 
-
     <a
-    href="{% url 'logout' %}"
-    class="logout-link"
-     >
-
+        href="{% url 'logout' %}"
+        class="logout-link"
+    >
         <i class="fa-solid fa-right-from-bracket"></i>
-
-        Logout  
-
+        Logout
     </a>
+
 </div>
 
 
