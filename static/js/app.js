@@ -1253,133 +1253,115 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
+/* =========================================================
+   MOBILE SIDEBAR NAVIGATION
+========================================================= */
 
-    // ================================
-    // MOBILE SIDEBAR
-    // ================================
+document.addEventListener("DOMContentLoaded", function () {
 
     const menuBtn = document.getElementById("menuBtn");
     const sidebar = document.getElementById("sidebar");
     const overlay = document.getElementById("overlay");
 
-    function openSidebar() {
-        if (sidebar) {
-            sidebar.classList.add("mobile-open");
-        }
+    if (!menuBtn || !sidebar) {
+        return;
+    }
+
+
+    /* =========================
+       OPEN / CLOSE SIDEBAR
+    ========================= */
+
+    menuBtn.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+        sidebar.classList.toggle("open");
 
         if (overlay) {
-            overlay.classList.add("active");
+            overlay.classList.toggle("show");
         }
 
-        document.body.classList.add("sidebar-open");
-    }
-
-    function closeSidebar() {
-        if (sidebar) {
-            sidebar.classList.remove("mobile-open");
-        }
-
-        if (overlay) {
-            overlay.classList.remove("active");
-        }
-
-        document.body.classList.remove("sidebar-open");
-    }
-
-    // Open sidebar
-    if (menuBtn) {
-        menuBtn.addEventListener("click", function (event) {
-            event.stopPropagation();
-            openSidebar();
-        });
-    }
-
-    // Close when overlay is clicked
-    if (overlay) {
-        overlay.addEventListener("click", function () {
-            closeSidebar();
-        });
-    }
-
-    // Close sidebar when a navigation link is clicked
-    if (sidebar) {
-        const navLinks = sidebar.querySelectorAll("a");
-
-        navLinks.forEach(function (link) {
-            link.addEventListener("click", function () {
-                if (window.innerWidth <= 768) {
-                    closeSidebar();
-                }
-            });
-        });
-    }
-
-    // Close sidebar when screen becomes desktop
-    window.addEventListener("resize", function () {
-        if (window.innerWidth > 768) {
-            closeSidebar();
-        }
     });
 
 
-    // ================================
-    // PROFILE DROPDOWN
-    // ================================
+    /* =========================
+       CLOSE WITH OVERLAY
+    ========================= */
 
-    const profileBtn = document.getElementById("profileBtn");
-    const profileMenu = document.getElementById("profileMenu");
+    if (overlay) {
 
-    if (profileBtn && profileMenu) {
+        overlay.addEventListener("click", function () {
 
-        profileBtn.addEventListener("click", function (event) {
-            event.stopPropagation();
+            sidebar.classList.remove("open");
 
-            profileMenu.classList.toggle("active");
-        });
-
-        document.addEventListener("click", function (event) {
-
-            if (
-                !profileMenu.contains(event.target) &&
-                !profileBtn.contains(event.target)
-            ) {
-                profileMenu.classList.remove("active");
-            }
+            overlay.classList.remove("show");
 
         });
+
     }
 
 
-    // ================================
-    // NOTIFICATION DROPDOWN
-    // ================================
+    /* =========================
+       NAVIGATION LINKS
+    ========================= */
 
-    const notificationBtn =
-        document.getElementById("notificationBtn");
+    const navLinks = sidebar.querySelectorAll("a");
 
-    const notificationPanel =
-        document.getElementById("notificationPanel");
+    navLinks.forEach(function (link) {
 
-    if (notificationBtn && notificationPanel) {
+        link.addEventListener("click", function () {
 
-        notificationBtn.addEventListener("click", function (event) {
+            if (window.innerWidth <= 850) {
 
-            event.stopPropagation();
+                sidebar.classList.remove("open");
 
-            notificationPanel.classList.toggle("active");
+                if (overlay) {
+                    overlay.classList.remove("show");
+                }
 
-        });
-
-        document.addEventListener("click", function (event) {
-
-            if (
-                !notificationPanel.contains(event.target) &&
-                !notificationBtn.contains(event.target)
-            ) {
-                notificationPanel.classList.remove("active");
             }
 
         });
-    }
+
+    });
+
+
+    /* =========================
+       ESCAPE KEY
+    ========================= */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            sidebar.classList.remove("open");
+
+            if (overlay) {
+                overlay.classList.remove("show");
+            }
+
+        }
+
+    });
+
+
+    /* =========================
+       WINDOW RESIZE
+    ========================= */
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 850) {
+
+            sidebar.classList.remove("open");
+
+            if (overlay) {
+                overlay.classList.remove("show");
+            }
+
+        }
+
+    });
 
 });
