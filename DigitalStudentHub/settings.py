@@ -32,10 +32,11 @@ DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
 # ============================================================
 # ALLOWED HOSTS
 # ============================================================
+
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
-    ".onrender.com",
+    "digitalstudenthub-3.onrender.com",
 ]
 
 # Render hostname
@@ -309,9 +310,8 @@ CLASS_REP_ACCESS_CODE = os.environ.get(
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-
 # ============================================================
-# CSRF / RENDER
+# CSRF TRUSTED ORIGINS
 # ============================================================
 
 CSRF_TRUSTED_ORIGINS = [

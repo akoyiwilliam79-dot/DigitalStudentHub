@@ -5381,3 +5381,217 @@ body.modal-open {
     }
 
 }
+
+/* =========================================================
+   MOBILE NAVIGATION
+========================================================= */
+
+@media (max-width: 768px) {
+
+    /* Sidebar starts hidden */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 280px;
+        height: 100vh;
+
+        z-index: 9999;
+
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+
+        overflow-y: auto;
+    }
+
+
+    /* Sidebar opened */
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+
+    /* Mobile overlay */
+    .overlay {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        background: rgba(0, 0, 0, 0.5);
+
+        z-index: 9998;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+
+    /* Overlay visible */
+    .overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+
+    /* Main content */
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+
+    /* Mobile menu button */
+    .menu-btn {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        width: 42px;
+        height: 42px;
+
+        border: none;
+        border-radius: 10px;
+
+        cursor: pointer;
+
+        flex-shrink: 0;
+    }
+
+
+    /* Topbar */
+    .topbar {
+        width: 100%;
+    }
+
+
+    /* Prevent page from moving sideways */
+    body {
+        overflow-x: hidden;
+    }
+
+
+    /* Search box */
+    .search-box {
+        display: none;
+    }
+
+
+    /* Profile information */
+    .profile-info {
+        display: none;
+    }
+
+
+    /* Profile button */
+    .profile-btn {
+        padding: 5px;
+    }
+
+
+    /* Dashboard */
+    .dashboard {
+        width: 100%;
+        padding: 15px;
+    }
+
+
+    /* Welcome card */
+    .welcome-card {
+        flex-direction: column;
+    }
+
+
+    .welcome-illustration {
+        display: none;
+    }
+
+
+    /* Statistics */
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Content grid */
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Cards */
+    .content-card {
+        width: 100%;
+    }
+
+
+    /* Assignment */
+    .assignment {
+        gap: 10px;
+    }
+
+
+    /* Navigation links */
+    .nav-link {
+        min-height: 48px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        width: 85%;
+        max-width: 300px;
+    }
+
+
+    .topbar {
+        padding: 10px 12px;
+    }
+
+
+    .page-title h1 {
+        font-size: 20px;
+    }
+
+
+    .page-title p {
+        font-size: 12px;
+    }
+
+
+    .dashboard {
+        padding: 10px;
+    }
+
+
+    .welcome-card {
+        padding: 20px;
+    }
+
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+
+    .stat-card {
+        padding: 15px;
+    }
+
+}

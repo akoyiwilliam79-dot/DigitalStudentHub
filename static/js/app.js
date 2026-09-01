@@ -1251,3 +1251,135 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ================================
+    // MOBILE SIDEBAR
+    // ================================
+
+    const menuBtn = document.getElementById("menuBtn");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+
+    function openSidebar() {
+        if (sidebar) {
+            sidebar.classList.add("mobile-open");
+        }
+
+        if (overlay) {
+            overlay.classList.add("active");
+        }
+
+        document.body.classList.add("sidebar-open");
+    }
+
+    function closeSidebar() {
+        if (sidebar) {
+            sidebar.classList.remove("mobile-open");
+        }
+
+        if (overlay) {
+            overlay.classList.remove("active");
+        }
+
+        document.body.classList.remove("sidebar-open");
+    }
+
+    // Open sidebar
+    if (menuBtn) {
+        menuBtn.addEventListener("click", function (event) {
+            event.stopPropagation();
+            openSidebar();
+        });
+    }
+
+    // Close when overlay is clicked
+    if (overlay) {
+        overlay.addEventListener("click", function () {
+            closeSidebar();
+        });
+    }
+
+    // Close sidebar when a navigation link is clicked
+    if (sidebar) {
+        const navLinks = sidebar.querySelectorAll("a");
+
+        navLinks.forEach(function (link) {
+            link.addEventListener("click", function () {
+                if (window.innerWidth <= 768) {
+                    closeSidebar();
+                }
+            });
+        });
+    }
+
+    // Close sidebar when screen becomes desktop
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 768) {
+            closeSidebar();
+        }
+    });
+
+
+    // ================================
+    // PROFILE DROPDOWN
+    // ================================
+
+    const profileBtn = document.getElementById("profileBtn");
+    const profileMenu = document.getElementById("profileMenu");
+
+    if (profileBtn && profileMenu) {
+
+        profileBtn.addEventListener("click", function (event) {
+            event.stopPropagation();
+
+            profileMenu.classList.toggle("active");
+        });
+
+        document.addEventListener("click", function (event) {
+
+            if (
+                !profileMenu.contains(event.target) &&
+                !profileBtn.contains(event.target)
+            ) {
+                profileMenu.classList.remove("active");
+            }
+
+        });
+    }
+
+
+    // ================================
+    // NOTIFICATION DROPDOWN
+    // ================================
+
+    const notificationBtn =
+        document.getElementById("notificationBtn");
+
+    const notificationPanel =
+        document.getElementById("notificationPanel");
+
+    if (notificationBtn && notificationPanel) {
+
+        notificationBtn.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+            notificationPanel.classList.toggle("active");
+
+        });
+
+        document.addEventListener("click", function (event) {
+
+            if (
+                !notificationPanel.contains(event.target) &&
+                !notificationBtn.contains(event.target)
+            ) {
+                notificationPanel.classList.remove("active");
+            }
+
+        });
+    }
+
+});
