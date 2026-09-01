@@ -49,21 +49,40 @@ def class_rep_required(view_func):
 
 def register_view(request):
 
+    # Don't allow an already logged-in user to register again
     if request.user.is_authenticated:
         return redirect("home")
 
     if request.method == "POST":
 
-        full_name = request.POST.get("full_name")
-        username = request.POST.get("username")
-        email = request.POST.get("email")
-        password = request.POST.get("password")
-        confirm_password = request.POST.get("confirm_password")
+        # Get form data
+        full_name = request.POST.get("full_name", "").strip()
+        username = request.POST.get("username", "").strip()
+        email = request.POST.get("email", "").strip().lower()
+        password = request.POST.get("password", "")
+        confirm_password = request.POST.get("confirm_password", "")
+        class_rep_code = request.POST.get("class_rep_code", "").strip()
 
-        # Class Rep access code
-        class_rep_code = request.POST.get("class_rep_code")
+        # ==========================================
+        # REQUIRED FIELDS
+        # ==========================================
 
-        # Check passwords
+        if not full_name or not username or not email or not password:
+
+            messages.error(
+                request,
+                "Please fill in all required fields."
+            )
+
+            return render(
+                request,
+                "register.html"
+            )
+
+        # ==========================================
+        # PASSWORD CHECK
+        # ==========================================
+
         if password != confirm_password:
 
             messages.error(
@@ -76,9 +95,28 @@ def register_view(request):
                 "register.html"
             )
 
-        # Check username
+        # ==========================================
+        # PASSWORD LENGTH
+        # ==========================================
+
+        if len(password) < 8:
+
+            messages.error(
+                request,
+                "Password must be at least 8 characters long."
+            )
+
+            return render(
+                request,
+                "register.html"
+            )
+
+        # ==========================================
+        # USERNAME CHECK
+        # ==========================================
+
         if User.objects.filter(
-            username=username
+            username__iexact=username
         ).exists():
 
             messages.error(
@@ -91,9 +129,12 @@ def register_view(request):
                 "register.html"
             )
 
-        # Check email
+        # ==========================================
+        # EMAIL CHECK
+        # ==========================================
+
         if User.objects.filter(
-            email=email
+            email__iexact=email
         ).exists():
 
             messages.error(
@@ -106,31 +147,43 @@ def register_view(request):
                 "register.html"
             )
 
-        # Create user
+        # ==========================================
+        # DETERMINE ROLE
+        # ==========================================
+
+        role = "student"
+
+        if (
+            class_rep_code
+            and class_rep_code == settings.CLASS_REP_ACCESS_CODE
+        ):
+            role = "class_rep"
+
+        # ==========================================
+        # CREATE DJANGO USER
+        # ==========================================
+
         user = User.objects.create_user(
             username=username,
             email=email,
-            password=password
+            password=password,
+            first_name=full_name
         )
 
-        # Save full name
-        user.first_name = full_name
-        user.save()
+        # ==========================================
+        # CREATE STUDENT PROFILE
+        # ==========================================
 
-        # Default role
-        role = "student"
-
-        # Check Class Rep access code
-        if class_rep_code == settings.CLASS_REP_ACCESS_CODE:
-            role = "class_rep"
-
-        # Create student profile
         StudentProfile.objects.create(
             user=user,
             full_name=full_name,
             email=email,
             role=role
         )
+
+        # ==========================================
+        # SUCCESS
+        # ==========================================
 
         messages.success(
             request,
@@ -143,7 +196,6 @@ def register_view(request):
         request,
         "register.html"
     )
-
 
 # ================= LOGIN =================
 
