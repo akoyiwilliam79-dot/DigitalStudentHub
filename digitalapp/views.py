@@ -149,14 +149,29 @@ def register_view(request):
 
 def login_view(request):
 
+    # Already logged in
     if request.user.is_authenticated:
         return redirect("home")
 
     if request.method == "POST":
 
-        username = request.POST.get("username")
-        password = request.POST.get("password")
+        username = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "")
 
+        # Check that fields are not empty
+        if not username or not password:
+
+            messages.error(
+                request,
+                "Please enter both username and password."
+            )
+
+            return render(
+                request,
+                "login.html"
+            )
+
+        # Authenticate user
         user = authenticate(
             request,
             username=username,
@@ -165,19 +180,24 @@ def login_view(request):
 
         if user is not None:
 
+            # Log the user in
             login(
                 request,
                 user
             )
 
+            messages.success(
+                request,
+                f"Welcome back, {user.username}!"
+            )
+
             return redirect("home")
 
-        else:
-
-            messages.error(
-                request,
-                "Invalid username or password."
-            )
+        # Authentication failed
+        messages.error(
+            request,
+            "Invalid username or password."
+        )
 
     return render(
         request,
