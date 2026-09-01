@@ -5386,19 +5386,9 @@ body.modal-open {
    MOBILE NAVIGATION
 ========================================================= */
 
-.menu-btn {
-    display: none;
-}
+@media (max-width: 768px) {
 
-.overlay {
-    display: none;
-}
-
-
-@media (max-width: 850px) {
-
-    /* ================= SIDEBAR ================= */
-
+    /* Sidebar starts hidden */
     .sidebar {
         position: fixed;
         top: 0;
@@ -5407,28 +5397,34 @@ body.modal-open {
         width: 280px;
         height: 100vh;
 
+        z-index: 9999;
+
         transform: translateX(-100%);
         transition: transform 0.3s ease;
-
-        z-index: 10000;
 
         overflow-y: auto;
     }
 
-    .sidebar.open {
+
+    /* Sidebar opened */
+    .sidebar.mobile-open {
         transform: translateX(0);
     }
 
 
-    /* ================= OVERLAY ================= */
-
+    /* Mobile overlay */
     .overlay {
-        display: block;
-
         position: fixed;
-        inset: 0;
 
-        background: rgba(15, 23, 42, 0.45);
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        background: rgba(0, 0, 0, 0.5);
+
+        z-index: 9998;
 
         opacity: 0;
         visibility: hidden;
@@ -5436,26 +5432,24 @@ body.modal-open {
         transition:
             opacity 0.3s ease,
             visibility 0.3s ease;
-
-        z-index: 9998;
     }
 
-    .overlay.show {
+
+    /* Overlay visible */
+    .overlay.active {
         opacity: 1;
         visibility: visible;
     }
 
 
-    /* ================= MAIN CONTENT ================= */
-
+    /* Main content */
     .main-content {
         width: 100%;
         margin-left: 0;
     }
 
 
-    /* ================= MENU BUTTON ================= */
-
+    /* Mobile menu button */
     .menu-btn {
         display: flex;
 
@@ -5465,71 +5459,55 @@ body.modal-open {
         width: 42px;
         height: 42px;
 
-        border: 1px solid var(--border);
-
+        border: none;
         border-radius: 10px;
-
-        background: white;
-
-        color: var(--text);
 
         cursor: pointer;
 
         flex-shrink: 0;
-
-        z-index: 10001;
-    }
-
-    .menu-btn i {
-        font-size: 18px;
     }
 
 
-    /* ================= MOBILE TOPBAR ================= */
-
+    /* Topbar */
     .topbar {
         width: 100%;
     }
 
 
-    /* ================= PREVENT SIDEWAYS SCROLL ================= */
-
+    /* Prevent page from moving sideways */
     body {
         overflow-x: hidden;
     }
 
 
-    /* ================= HIDE SEARCH ================= */
-
+    /* Search box */
     .search-box {
         display: none;
     }
 
 
-    /* ================= PROFILE ================= */
-
+    /* Profile information */
     .profile-info {
         display: none;
     }
 
 
+    /* Profile button */
     .profile-btn {
         padding: 5px;
     }
 
 
-    /* ================= DASHBOARD ================= */
-
+    /* Dashboard */
     .dashboard {
         width: 100%;
         padding: 15px;
     }
 
 
-    /* ================= CONTENT ================= */
-
-    .content-grid {
-        grid-template-columns: 1fr;
+    /* Welcome card */
+    .welcome-card {
+        flex-direction: column;
     }
 
 
@@ -5538,19 +5516,40 @@ body.modal-open {
     }
 
 
-    /* ================= NAV LINKS ================= */
+    /* Statistics */
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
 
+
+    /* Content grid */
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Cards */
+    .content-card {
+        width: 100%;
+    }
+
+
+    /* Assignment */
+    .assignment {
+        gap: 10px;
+    }
+
+
+    /* Navigation links */
     .nav-link {
         min-height: 48px;
-
-        padding: 14px;
     }
 
 }
 
 
 /* =========================================================
-   SMALL PHONES
+   VERY SMALL PHONES
 ========================================================= */
 
 @media (max-width: 480px) {
@@ -5560,12 +5559,39 @@ body.modal-open {
         max-width: 300px;
     }
 
+
     .topbar {
         padding: 10px 12px;
     }
 
+
+    .page-title h1 {
+        font-size: 20px;
+    }
+
+
+    .page-title p {
+        font-size: 12px;
+    }
+
+
     .dashboard {
         padding: 10px;
+    }
+
+
+    .welcome-card {
+        padding: 20px;
+    }
+
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+
+    .stat-card {
+        padding: 15px;
     }
 
 }

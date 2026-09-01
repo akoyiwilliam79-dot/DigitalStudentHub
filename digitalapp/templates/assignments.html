@@ -1231,189 +1231,105 @@
 <!-- ================= JAVASCRIPT ================= -->
 
 <script src="{% static 'js/app.js' %}"></script>
+<!-- Announcement popup functions -->
+
 <script>
 
-/* =====================================================
-   ASSIGNMENT POPUP / MODAL
-===================================================== */
+function openAnnouncement(
+    title,
+    message,
+    author,
+    date,
+    important
+) {
 
-document.addEventListener("DOMContentLoaded", function () {
+    const modal =
+        document.getElementById("announcementModal");
 
-    const assignments = document.querySelectorAll(".assignment-clickable");
+    const titleElement =
+        document.getElementById("modalAnnouncementTitle");
 
-    const modal = document.getElementById("assignmentModal");
+    const messageElement =
+        document.getElementById("modalAnnouncementMessage");
 
-    const closeButton = document.getElementById("assignmentModalClose");
+    const authorElement =
+        document.getElementById("modalAnnouncementAuthor");
 
-    const cancelButton = document.getElementById("assignmentModalCancel");
+    const dateElement =
+        document.getElementById("modalAnnouncementDate");
 
+    const badge =
+        document.getElementById("modalAnnouncementBadge");
 
-    const title = document.getElementById("modalAssignmentTitle");
-
-    const course = document.getElementById("modalAssignmentCourse");
-
-    const lecturer = document.getElementById("modalAssignmentLecturer");
-
-    const due = document.getElementById("modalAssignmentDue");
-
-    const description = document.getElementById("modalAssignmentDescription");
-
-    const attachmentBox = document.getElementById("modalAssignmentAttachment");
-
-    const attachmentLink = document.getElementById("modalAttachmentLink");
-
-
-    /* =========================================
-       OPEN ASSIGNMENT
-    ========================================= */
-
-    assignments.forEach(function (assignment) {
-
-        assignment.addEventListener("click", function (event) {
-
-            /*
-            Prevent clicking the assignment from
-            accidentally triggering other elements.
-            */
-
-            event.stopPropagation();
+    const icon =
+        document.getElementById("modalAnnouncementIcon");
 
 
-            /* Get assignment information */
+    titleElement.textContent = title;
 
-            const assignmentTitle =
-                assignment.getAttribute("data-title") || "Assignment";
+    messageElement.textContent = message;
 
-            const assignmentCourse =
-                assignment.getAttribute("data-course") || "Not provided";
+    authorElement.textContent = author;
 
-            const assignmentDescription =
-                assignment.getAttribute("data-description") || "No description provided.";
-
-            const assignmentDue =
-                assignment.getAttribute("data-due") || "Not provided";
-
-            const assignmentLecturer =
-                assignment.getAttribute("data-lecturer") || "Not provided";
-
-            const assignmentAttachment =
-                assignment.getAttribute("data-attachment");
+    dateElement.textContent = date;
 
 
-            /* Put information into modal */
+    if (important) {
 
-            title.textContent = assignmentTitle;
+        badge.textContent = "Important";
 
-            course.textContent = assignmentCourse;
+        badge.classList.add("important");
 
-            lecturer.textContent = assignmentLecturer;
+        icon.innerHTML =
+            '<i class="fa-solid fa-triangle-exclamation"></i>';
 
-            due.textContent = assignmentDue;
+    } else {
 
-            description.textContent = assignmentDescription;
+        badge.textContent = "Announcement";
 
+        badge.classList.remove("important");
 
-            /* Attachment */
-
-            if (assignmentAttachment && assignmentAttachment !== "") {
-
-                attachmentLink.href = assignmentAttachment;
-
-                attachmentBox.style.display = "block";
-
-            } else {
-
-                attachmentBox.style.display = "none";
-
-                attachmentLink.removeAttribute("href");
-
-            }
-
-
-            /* Show modal */
-
-            modal.classList.add("show");
-
-            document.body.classList.add("modal-open");
-
-        });
-
-    });
-
-
-    /* =========================================
-       CLOSE MODAL
-    ========================================= */
-
-    function closeAssignmentModal() {
-
-        modal.classList.remove("show");
-
-        document.body.classList.remove("modal-open");
+        icon.innerHTML =
+            '<i class="fa-solid fa-bullhorn"></i>';
 
     }
 
 
-    /* Close X button */
+    modal.classList.add("show");
 
-    if (closeButton) {
+    document.body.classList.add("modal-open");
 
-        closeButton.addEventListener("click", function () {
-
-            closeAssignmentModal();
-
-        });
-
-    }
+}
 
 
-    /* Close button */
 
-    if (cancelButton) {
+function closeAnnouncement() {
 
-        cancelButton.addEventListener("click", function () {
+    const modal =
+        document.getElementById("announcementModal");
 
-            closeAssignmentModal();
+    modal.classList.remove("show");
 
-        });
+    document.body.classList.remove("modal-open");
 
-    }
-
-
-    /* =========================================
-       CLICK OUTSIDE MODAL
-    ========================================= */
-
-    if (modal) {
-
-        modal.addEventListener("click", function (event) {
-
-            if (event.target === modal) {
-
-                closeAssignmentModal();
-
-            }
-
-        });
-
-    }
+}
 
 
-    /* =========================================
-       ESC KEY
-    ========================================= */
 
-    document.addEventListener("keydown", function (event) {
+// Close with ESC key
+
+document.addEventListener(
+    "keydown",
+    function(event) {
 
         if (event.key === "Escape") {
 
-            closeAssignmentModal();
+            closeAnnouncement();
 
         }
 
-    });
-
-});
+    }
+);
 
 </script>
 
